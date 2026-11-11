@@ -37,11 +37,12 @@ const CartContent = () => {
                 € {item.price ? (item.price * item.quantity).toFixed(2) : "0.00"}
               </p>
             </div>
-          ))}
-              </div>
+          )}
+             
       
     </div>
   )
+
 }
 
 export default CartContent

@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import "./Cart.css";
 import CartContent from "./CartContent";
 
@@ -38,10 +38,10 @@ const Cart = (showCart, toggleCart ) => {
               Continue Shopping
             </button>
 
-            <button className="checkout">Check Out</button>
+            <Link to="/checkout" className="checkout">Check Out</Link>
           </div>
-        </>
-      )}
+        
+      
     </div>
   );
 };
