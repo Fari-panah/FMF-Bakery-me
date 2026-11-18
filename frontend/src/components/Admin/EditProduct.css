@@ -1,0 +1,142 @@
+
+.edit-product-page {
+  width: 100%;
+  padding: 30px;
+  background-color: #fff;
+}
+
+.edit-product-page h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 25px;
+}
+
+.edit-product-container {
+  width: 100%;
+  background-color: #fff;
+  padding: 25px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.edit-product-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Form fields */
+
+.edit-product-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-product-field label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.edit-product-field input,
+.edit-product-field textarea {
+  width: 100%;
+  padding: 13px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 5px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #333;
+  background-color: white;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.edit-product-field input:focus,
+.edit-product-field textarea:focus {
+  border-color: #5680a6;
+  box-shadow: 0 0 0 2px rgba(86, 128, 166, 0.12);
+}
+
+.edit-product-field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* Product image */
+
+.edit-product-image-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.edit-product-image-section p {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.edit-product-preview {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+/* Update button */
+
+.update-product-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 5px;
+  background-color: #22c55e;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.update-product-btn:hover {
+  background-color: #16a34a;
+}
+
+.update-product-btn:disabled {
+  background-color: #86efac;
+  cursor: not-allowed;
+}
+
+/* Error */
+
+.edit-product-error {
+  color: #dc2626;
+  background-color: #fee2e2;
+  padding: 12px;
+  border-radius: 5px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .edit-product-page {
+    padding: 15px;
+  }
+
+  .edit-product-page h1 {
+    font-size: 23px;
+  }
+
+  .edit-product-container {
+    padding: 15px;
+  }
+
+  .edit-product-field label {
+    font-size: 14px;
+  }
+}

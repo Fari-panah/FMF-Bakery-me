@@ -74,11 +74,10 @@ const getUserById = async (req, res) => {
   }
 
   try {
-    const updatedUser = await User.findOneAndUpdate(
-      { _id: userId },
-      { ...req.body },
-      { new: true }
-    );
+    const updatedUser = await User.findByIdAndUpdate(userId,
+     { name, email, phone, address } = req.body,
+       { new: true })
+   
     if (updatedUser) {
       res.status(200).json(updatedUser);
     } else {
@@ -99,8 +98,14 @@ const deleteUser = async (req, res) => {
   }
 
   try {
-    const deletedUser = await User.findOneAndDelete({ _id: userId });
-    if (deletedUser) {
+    const user = await User.findById(userId);
+
+    if (user.role === "admin") {
+      return res.status(403).json({
+        message: "Admin account cannot be deleted",
+      });
+}
+    if (user) {
       res.status(204).json({ message: "User deleted successfully" });
     } else {
       res.status(404).json({ message: "User not found" });

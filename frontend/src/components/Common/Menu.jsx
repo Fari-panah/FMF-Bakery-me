@@ -30,7 +30,7 @@ const Menu = () => {
             className="menu-item"
             onClick={() => setSelectedItem(item)}
           >
-            <image src={item.image} alt={item.name} className="menu-image" />
+            <img src={item.image} alt={item.name} className="menu-image" />
             <h4 className="menu-item-name">{item.name}</h4>
           </div>
         ))}

@@ -1,11 +1,29 @@
 import "./Checkout.css";
+import PayPalButton from "../components/Common/PayPalButton";
 import OrderSummary from "../components/Common/OrderSummary"
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 const Checkout = () => {
+    const navigate = useNavigate()
+    const [checkoutId, setCheckoutId] = useState(null)
+    const [shippingAddress, setShippingAddress] = useState({
+        firstName: "",
+        lastName: "",
+        address:"",
+        city: "",
+        postalCode: "",
+        country: "",
+        phone: ""
+    })
   const handleCheckout = (e) => {
     e.preventDefault();
 
     console.log("Proceed to payment");
   };
+  const handlePaymentSuccess = (details) => {
+    console.log("Payment Successful", details)
+    navigate("/order-confirmation")
+  }
 
   return (
     <div className="checkout-container">
@@ -21,7 +39,7 @@ const Checkout = () => {
             <label>Email</label>
             <input
               type="email"
-              placeholder="admin@example.com"
+              placeholder="user@example.com"
             />
           </div>
 
@@ -30,12 +48,19 @@ const Checkout = () => {
           <div className="row">
             <div className="form-group">
               <label>First Name</label>
-              <input type="text" />
+              <input 
+                type="text"
+                value={shippingAddress.firstName} 
+                onChange={(e) => e.target.value}
+                />
             </div>
 
             <div className="form-group">
               <label>Last Name</label>
-              <input type="text" />
+              <input 
+                type="text" 
+                value={shippingAddress.lastName}
+                onChange={(e) => e.target.value}/>
             </div>
           </div>
 
@@ -69,6 +94,8 @@ const Checkout = () => {
           <button type="submit" className="checkout-btn">
             Continue to Payment
           </button>
+          <h3>Pay with Paypal</h3>
+          <PayPalButton  amount={100} onSuccess={handlePaymentSuccess} onError= {(err)=> alert("Payment failed. Try again.")}/>
 
         </form>
       </div>

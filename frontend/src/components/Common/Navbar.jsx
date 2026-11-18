@@ -1,4 +1,4 @@
-import logo from '../assets/Images/bakerylogo.png'
+import logo from '../../assets/Images/bakerylogo.png'
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Cart from "./Cart"
@@ -32,10 +32,15 @@ const Navbar = () => {
             </nav>
               {/* Icons Section */}
               <div className="icons">
-                  
+                    <Link to="/admin">Admin</Link>
                     <i className="fas fa-search" name="Search"></i>
                     <i className="fas fa-shopping-cart" name="Cart" onClick={toggleCart}></i>
-                    <Cart showCart={showCart} toggleCart={toggleCart} />
+                    {showCart && (
+                        <Cart
+                            showCart={showCart}
+                            toggleCart={toggleCart}
+                        />
+                        )}
                     <Link to="/signup"><i className="fas fa-user" name="User"></i></Link>
                 </div>
                 {/*Mobile Navigation */}
@@ -45,12 +50,7 @@ const Navbar = () => {
                     >
                     <i className="fas fa-bars"></i>
                     </button>
-                    {navDrawer && (
-                    <div
-                        className="overlay"
-                        onClick={() => setNavDrawer(false)}
-                    />
-                    )}
+                   
                 </div>
 
 

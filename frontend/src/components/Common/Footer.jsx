@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
-import logo from "../assets/Images/bakerylogo.png";
+import logo from "../../assets/Images/bakerylogo.png"
 import "./Footer.css";
 const Footer = () => {
     return (
       <footer className="footer">
         {/* Top section with logo & social icons */}
         <div className="footer-top">
-          <image src={logo} alt="Bakery Logo" className="footer-logo" />
+          <img src={logo} alt="Bakery Logo" className="footer-logo" />
           <div className="social-icons">
             <p>Follow us</p>
             <i className="fab fa-facebook-f"></i>
