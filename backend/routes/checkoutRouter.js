@@ -1,5 +1,5 @@
 const express = require("express")
-const {createCheckout, updateCheckout, createFinalize } = require("../controllers/")
+const {createCheckout, updateCheckout, createFinalize } = require("../controllers/checkoutController")
 const protect = require("../middleware/authMiddleware")
 const router = express.Router()
 

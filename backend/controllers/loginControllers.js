@@ -34,7 +34,8 @@ const login = async(req, res) => {
         res.status(200).send({
             token,  
             name: user.name,
-            email: user.email
+            email: user.email,
+            role: user.role
         })
         
     } catch (error) {

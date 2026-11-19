@@ -182,18 +182,8 @@ const OrderManagement = () => {
                           updateOrderStatus(
                             orderId,
                             "Delivered"
-                          )
-                        }
-                        disabled={
-                          isUpdating ||
-                          order.status === "Delivered"
-                        }
-                      >
-                        {isUpdating
-                          ? "Updating..."
-                          : order.status === "Delivered"
-                            ? "Delivered"
-                            : "Mark as Delivered"}
+                          )}>
+                            Mark as Delivered
                       </button>
                     </td>
                   </tr>

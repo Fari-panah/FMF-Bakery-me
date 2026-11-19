@@ -63,6 +63,10 @@
   .icons i {
     font-size: 1.2rem;
   }
+  .icons a {
+  color: #fff;
+  text-decoration: none;
+}
 
   .logo img {
     width: 70px;

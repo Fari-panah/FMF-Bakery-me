@@ -36,7 +36,7 @@ app.use("/api/cart",cartRouter )
 app.use("/api/checkout", checkoutRouter)
 app.use("/api/orders", orderRouter )
 //admin routes
-app.use("/api/admin/users", adminRouter)
+app.use("/api/admin", adminRouter)
 
 
 // Use the unknownEndpoint middleware for handling undefined routes

@@ -6,12 +6,13 @@ const UserManagment = () => {
     const  [errorMessage, setErrorMessage] = useState(null)
 
     const handleDeleteUser = (id) => {
-        if(window.confirm(`Are you sure you want to ${user.name}`))
+        if(window.confirm(`Are you sure you want to ${user.name}`)){
+            
+        }
     }
 
   return (
     <div>
-        <button>Add User</button>
         <table>
             <thead>
                 <tr>
@@ -21,7 +22,7 @@ const UserManagment = () => {
                     <th>Address</th>
                     <th>Joined Date</th>
                     <th>Last Active</th>
-                    <th>Actions¢</th>
+                    <th>Actions:edit, delete, view orders</th>
                 </tr>
             </thead>
         </table>

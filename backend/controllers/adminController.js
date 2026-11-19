@@ -1,3 +1,4 @@
+const Product = require("../models/productModel.js");
 const User = require("../models/userModel.js")
 
 
@@ -12,26 +13,113 @@ const getUsers = async(req, res) => {
         
     }
 }
-//add a new user (admin only)
-const createUser = async (req, res) => {
-    const {name, email, password, role } = req.body
-
+const updateUser = async (req, res) => {
+    const { name, email, phone, address } = req.body
     try {
-        const user = await User.findOne({ email })
-        if (user){
-            return res.status(400).json({message: "User already exists"})
-
+        const user = await User.findById(req.params.id)
+        if (!user){
+            return res.status(404).json({message: "User not found."})
         }
-        const newUser = new User({
-            name,
-            email,
-            password,
-            role: 
+
+        user.name = name || user.name;
+        user.email = email || user.email;
+        user.phone = phone || user.phone;
+        user.address = address || user.address;
+
+        const updatedUser = await user.save()
+        res.status(200).json(updatedUser)
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message})
+    }
+   
+}
+const deleteUser = async (req,res) =>{
+    try {
+        const user = await User.findByIdAndDelete(req.params.id)
+        if (!user){
+            return res.status(404).json({message: "User not found."})
+        }
+        res.status(200).json({
+            message: "User deleted successfully."
         })
         
     } catch (error) {
-        console.log(error)
+         res.status(500).json({
+            message: error.message
+        })
+    }
+}
+const getUserById = async (req, res) => {
+    try {
+        const user = await User.findById(req.params.id)
+        if (!user){
+            return res.status(404).json({message: "User not found."})
+        }
+        res.status(200).json(user)
+        
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
         
     }
 }
-module.exports = { createUser, getUsers }
+//GET  /api/admin/products get all products just admin:
+const getAllProduct = async (req, res) => {
+    try {
+        const products = await Product.find({})
+        if(!products){
+            return res.status(404).json({message: "not found product"})
+        }
+         res.status(200).json(products)
+        
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+
+}
+const deleteProduct = async (req, res) => {
+    try {
+        const product = await Product.findByIdAndDelete(req.params.id)
+        if (!product){
+            return res.status(404).json({message: "Product not found."})
+        }
+        res.status(200).json({
+            message: "Product deleted successfully."
+        })
+        
+    } catch (error) {
+         res.status(500).json({
+            message: error.message
+        })
+    }
+}
+
+const updateProduct = async(req, res) => {
+    const { name, price, description, category, image } = req.body
+    try {
+        const product = await Product.findById(req.params.id)
+        if (!product){
+            return res.status(404).json({message: "Product not found."})
+        }
+
+        product.name = name || product.name
+        product.price = price || product.price
+        product.category = category || product.category 
+        product.description = description || product.description
+        product.image = image || product.image
+
+        const updatedProduct = await product.save()
+        res.status(200).json( updatedProduct)
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message})
+    }
+
+}
+module.exports = { getUsers, updateUser, deleteUser, getUserById, getAllProduct, deleteProduct, updateProduct }
