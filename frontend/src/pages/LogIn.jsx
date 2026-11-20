@@ -1,40 +1,44 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { REACT_APP_API_URL } from "../apiConfig";
+import authService from "../../services/authService";
+import { useDispatch } from "react-redux"
+import { setCredentials } from "../redux/slices/authSlice"
 import "./LogIn.css"
 
 const Login = () => {
   const navigate = useNavigate()
+  const dispatch = useDispatch()
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("")
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
-    const response = await fetch(`${REACT_APP_API_URL}/api/login`, {
-      method: "POST",
-      body: JSON.stringify({
-          email,
-          password
-        }),
-      headers: {
-        "Content-Type": "application/json",
-      }
-    })
-     const user = await response.json();
-      if (!response.ok) {
-        console.log("Error:", user);
-        return;
-      }
-      if (response.ok) {
-        localStorage.setItem("user", JSON.stringify(user));
-        setEmail("")
-        setPassword("")
-        if (user.role === "admin") {
+    try {
+      //sent login request to backend
+      const user = await authService.login({
+        email,
+        password
+      })
+      //save user in localStorage
+      localStorage.setItem("user", JSON.stringify(user));
+      //save user in Redux
+      dispatch(setCredentials(user))
+      //clear inputs
+      setEmail("")
+      setPassword("")
+      //navigate related to role
+      if (user.role === "admin") {
           navigate("/admin/dashboard");
         } else {
           navigate("/");
-        }
       }
+      
+    } catch (error) {
+      setError("Login failed")
+      
+    }
+     
   };
 
   return (
