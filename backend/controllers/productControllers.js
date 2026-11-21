@@ -14,13 +14,13 @@ const getAllProducts = async (req, res) => {
 // POST /products
 const createProduct = async (req, res) => {
   try {
-    const {name, price, image, category, descriptionription} = req.body
+    const {name, price, image, category, description} = req.body
     const product = new Product({
       name, 
       price, 
       image, 
       category, 
-      descriptionription,
+      description,
 
     })
     const createdProduct = await product.save()
@@ -82,7 +82,7 @@ const deleteProduct = async (req, res) => {
     return res.status(400).json({ message: "Invalid Product ID" });
   }
   try {
-    const deletedProduct = await Product.findByIdAndDelete({productId});
+    const deletedProduct = await Product.findByIdAndDelete(productId);
     if (deletedProduct) {
       res.status(204).json({ message: "Product deleted successfully" });
     } else {
@@ -94,7 +94,7 @@ const deleteProduct = async (req, res) => {
 };
 const getBestSeller = async(req, res) => {
   try {
-    const bestSeller = await Product.findOne().sort({ rating: -1 }).limit(5)//findOne:returns the first product MongoDB finds
+    const bestSeller = await Product.find().sort({ rating: -1 }).limit(5)//findOne:returns the first product MongoDB finds
     if (bestSeller) {
       res.status(200).json(bestSeller)
     }else {

@@ -15,7 +15,7 @@ const getAllUsers = async (req, res) => {
 const createUser = async (req, res) => {
   try {
     const {name, email, phone, address, password, confirmPassword } = req.body
-    if(!name || !email || !password) {
+    if(!name || !email || !password || !confirmPassword) {
       return res.status(400).json({"message": "username, email and password are required!"})
 
     }

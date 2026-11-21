@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate, Link} from "react-router-dom";
-import { REACT_APP_API_URL } from "../apiConfig";
+import authService from "../../services/authService";
 import "./SignUP.css"
+import { setCredentials } from "../redux/slices/authSlice";
 function SignUp() {
     const navigate = useNavigate()
     const [name, setName] = useState("");
@@ -10,19 +11,27 @@ function SignUp() {
     const [phone, setPhone] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [error, setError] = useState("")
 
 
     const handleFormSubmit = async (e) => {
       e.preventDefault();
-      //console.log(name, email, address, phone, password, confirmPassword);
-      const user = {name, email, address, phone, password, confirmPassword,};
-      const response = await fetch(`${REACT_APP_API_URL}/api/users`, {
-        method: "POST",
-        body: JSON.stringify(user),
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
+      try {
+        const newUser = await authService.register({
+        name,
+        email,
+        address,
+        phone,
+        password,
+        confirmPassword
+
+      })
+        navigate("/login")
+      } catch (error) {
+        setError("Registration failed.")
+      }
+      
+     
       const json = await response.json();
       if (!response.ok) {
         console.log("Error:", json);
@@ -41,6 +50,7 @@ function SignUp() {
   }};
   return (
     <div>
+      {error && <p className="error-message">{error}</p>}
       <div className="signup-container">
             <div className="signup-form">
                 <h2>Personal Info</h2>

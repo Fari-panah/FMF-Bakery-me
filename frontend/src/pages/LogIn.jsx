@@ -42,6 +42,9 @@ const Login = () => {
   };
 
   return (
+    <div>
+      {error && <p className="error-message">{error}</p>}
+
     <div className="login-page">
       <div className="login-container">
         <h2>Login</h2>
@@ -64,6 +67,7 @@ const Login = () => {
           No account? <Link to="/signup" className="signup-link">Sign Up</Link>
         </p>
       </div>
+    </div>
     </div>
   );
 };
