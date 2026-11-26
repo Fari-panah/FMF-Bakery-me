@@ -12,7 +12,7 @@ const cartItemSchema = new Schema(
       type: Number,
       required: true,
     },
-    itemdescriptionription: {
+    itemdescription: {
       type: String,
     },
     quantity: {
