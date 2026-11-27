@@ -34,7 +34,9 @@ const orderSchema = new Schema({
         ref: "User",
         required: true
     },
-     shippingAddress: {
+    orderItems: [orderItemSchema],
+
+    shippingAddress: {
         address: { type: String, required: true },
         city: { type: String, required: true },
         postalCode: { type: String, required: true },
@@ -42,6 +44,7 @@ const orderSchema = new Schema({
     },
      paymentMethod : {
         type: String,
+        enum: ["cash", "card", "online"],
         required: true,
     },
     totalPrice: {
@@ -65,6 +68,7 @@ const orderSchema = new Schema({
     },
     paymentStatus: {
         type: String,
+        enum: ["pending", "paid", "failed", "refunded"],
         default: "pending"
     },
     status: {
@@ -74,7 +78,7 @@ const orderSchema = new Schema({
     }, 
 
 },
-{ timeseries: true }
+{ timestamps: true }
 )
 const Order = mongoose.model("Order", orderSchema)
 

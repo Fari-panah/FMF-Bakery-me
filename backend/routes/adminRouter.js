@@ -17,7 +17,7 @@ router.get("/products", protect, adminOnly, getAllProduct)
 router.delete("/products/:id", protect, adminOnly, deleteProduct)
 router.put("/products/:id", protect, adminOnly, updateProduct)
 router.get("/orders", protect, adminOnly, getAllOrder)
-router.put("/orders", protect, adminOnly,updateOrder)
+router.put("/orders/:id", protect, adminOnly,updateOrder)
 router.delete("/orders/:id", protect, adminOnly, deleteOrder)
 
 
