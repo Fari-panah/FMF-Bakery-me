@@ -23,10 +23,10 @@ const authSlice = createSlice({
       state.user = null
     }
   }
-  }),
+  })
   export const { setCredentials, logOut } = authSlice.actions
 
-export default authSlice.reducer
+ export default authSlice.reducer
 
 // Selector to get logged-in user
 export const selectCurrentUser = (state) => state.auth.user

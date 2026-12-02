@@ -1,49 +1,42 @@
 # FMF Bakery 🍰
 
-FMF Bakery is a student project for an online bakery website.
-The project currently focuses on building a modern frontend using React, while the backend is still in progress.
+FMF Bakery is a full-stack e-commerce web application
+designed to provide customers with a convenient and
+user-friendly online bakery shopping experience.
+
+The platform allows customers to browse bakery products,
+explore product categories, manage their shopping carts,
+place orders and find bakery branch locations.
+
+The application includes an admin dashboard that allows
+a single administrator to manage products, customers
+and orders.
+
+This is an individual full-stack development project
+built using the MERN stack.
+
 
 ---
 
-## 🚀 Project Status
-
-* ✅ Frontend: Completed (React)
-* 🚧 Backend: In progress
-* 🗄️ Database: Planned (MongoDB)
-
----
-
-## 🛠️ Tech Stack
+## 🛠️ Technologies
 
 **Frontend**
 
-* React
-* JavaScript
-* HTML / CSS
+ React: User interface development 
+ Redux Toolkit: Global state management 
+ React Router: Client-side navigation 
+ Axios: HTTP requests 
+ CSS: User interface styling 
 
-**Backend (In Progress)**
 
-* Node.js
-* Express.js
+**Backend **
+
+Node.js
+Express.js
 
 **Database (Planned)**
 
-* MongoDB
-
----
-
-## ✨ Features
-
-* Display bakery products
-* Clean and simple design
-
-### 🔜 Upcoming Features
-
-* User authentication
-* Shopping cart functionality
-* Order management
-* API integration with backend
-* Database connection
+MongoDB
 
 ---
 
@@ -53,17 +46,9 @@ The project currently focuses on building a modern frontend using React, while t
 FMF-Bakery-me/
 │
 ├── frontend/        # React application
-├── backend/         # Express & Node.js (in progress)
+├── backend/         # Express & Node.js 
 └── README.md
 ```
-
----
-## 📌 Notes
-
-This is a student project and is still under development.
-The frontend is functional, and the backend will be added to provide full functionality.
-
----
 
 ## 👩‍💻 Author
 

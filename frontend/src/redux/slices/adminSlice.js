@@ -4,8 +4,7 @@ const adminSlice = createSlice({
     name: "admin",
 
     initialState: {
-        users: [],
-        selectedUser: null
+        users: []
     },
 
     reducers: {
@@ -49,4 +48,4 @@ export const {
 export default adminSlice.reducer
 
 export const selectUsers = (state) => state.admin.users
-export const selectSelectedUser = (state) => state.admin.selectedUser
+//export const selectSelectedUser = (state) => state.admin.selectedUser
