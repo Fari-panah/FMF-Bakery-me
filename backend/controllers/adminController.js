@@ -1,6 +1,6 @@
 const Product = require("../models/productModel.js");
 const User = require("../models/userModel.js")
-const Order = require("../models/order.js")
+const Order = require("../models/orderModel.js")
 
 //get users, only admin 
 const getUsers = async(req, res) => {

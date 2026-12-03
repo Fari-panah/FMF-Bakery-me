@@ -61,9 +61,9 @@ export const {
   addProduct,
   updateProduct,
   removeProduct
-} = productSlice.actions
+} = productsSlice.actions
 
-export default productSlice.reducer
+export default productsSlice.reducer
 
 export const selectProducts = (state) => state.products.products
 export const selectSelectedProduct = (state) => state.products.selectedProduct

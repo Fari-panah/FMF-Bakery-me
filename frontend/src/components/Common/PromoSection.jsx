@@ -1,4 +1,4 @@
-/*import "./PromoSection.css"; // ✅ Import CSS
+import "./PromoSection.css"; 
 
 
 const PromoSection = () => {
@@ -14,10 +14,9 @@ const PromoSection = () => {
       </div>
     </div>
   );
-};
+}
 
-export default PromoSection;*/
-
+export default PromoSection
 /*import React, { useState } from "react";
 import "./PromoSection.css"; // ✅ Import CSS
 
@@ -68,7 +67,7 @@ const PromoSection = () => {
 export default PromoSection;
 */
 
-import React, { useState } from "react";
+/*import React, { useState } from "react";
 import "./PromoSection.css"; // ✅ Import CSS
 
 const slides = [
@@ -128,5 +127,5 @@ const PromoSection = () => {
   );
 };
 
-export default PromoSection;
+export default PromoSection;*/
 

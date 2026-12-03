@@ -16,6 +16,7 @@ const AdminSidebar = () => {
 
         <Link to="/admin/products">Manage Products</Link>
         <Link to="/admin/users">Manage Users</Link>
+        <Link to="/admin/orders">Manage Orders</Link>
         <button onClick={handleLogout}>Logout</button>
       
     

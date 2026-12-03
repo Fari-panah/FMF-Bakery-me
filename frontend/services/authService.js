@@ -1,5 +1,5 @@
 import axios from "axios"
-import { REACT_APP_API_URL } from "../apiConfig"
+import { REACT_APP_API_URL } from "../src/apiConfig"
 
 const login = async (credentials) => {
     const response = 

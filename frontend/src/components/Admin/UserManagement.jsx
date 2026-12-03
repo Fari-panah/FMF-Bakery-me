@@ -29,8 +29,8 @@ const UserManagment = () => {
             try {
             if (isAdmin && token){
                 setLoading(true)
-                const users = await adminService.getAllUser(token)
-                dispatch(setUsers(users))
+                const fetchedUsers = await adminService.getAllUser(token)
+                dispatch(setUsers(fetchedUsers))
             }else{
                 setLoading(false)
                 setErrorMessage("Validation error!")
@@ -42,6 +42,7 @@ const UserManagment = () => {
         }finally{
             setLoading(false)
         }}
+         fetchUsers() 
         
     }, [isAdmin, token, dispatch])
 

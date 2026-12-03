@@ -20,23 +20,24 @@ built using the MERN stack.
 
 ## 🛠️ Technologies
 
-**Frontend**
+Frontend**
 
- React: User interface development 
- Redux Toolkit: Global state management 
- React Router: Client-side navigation 
- Axios: HTTP requests 
- CSS: User interface styling 
+ - React: User interface development 
+ - Redux Toolkit: Global state management 
+ - React Router: Client-side navigation 
+ - Axios: HTTP requests 
+ - CSS: User interface styling 
 
 
-**Backend **
+Backend 
 
-Node.js
-Express.js
+- Node.js
+- Express.js
+- JWT: Token-based authentication
 
-**Database (Planned)**
+Database 
 
-MongoDB
+- MongoDB
 
 ---
 
