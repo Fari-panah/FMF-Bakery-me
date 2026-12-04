@@ -16,4 +16,4 @@ const ItemInfo = ({ item, onClose }) => {
   );
 };
 
-export default ItemInfo;
+export default ItemInfo

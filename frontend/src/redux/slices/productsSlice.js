@@ -58,6 +58,7 @@ const productsSlice = createSlice({
 export const {
   setProducts,
   setSelectedProduct,
+  setBestSellers,
   addProduct,
   updateProduct,
   removeProduct

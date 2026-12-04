@@ -1,23 +1,53 @@
-import  { useState } from "react";
-import Categories from "./Categories";
-import ItemInfo from "./ItemInfo";
-import menu from "../../menuItems";
-import "./Menu.css";
+import  { useState, useEffect, useMemo } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import Categories from "./Categories"
+import ItemInfo from "./ItemInfo"
+import productService from "../../../services/productService"
+import { setProducts,selectProducts } from "../../redux/slices/productsSlice"
+//import menu from "../../menuItems";
+import "./Menu.css"
 
-const allCategories = ["All", ...new Set(menu.map((item) => item.category))];
+//const allCategories = ["All", ...new Set(menu.map((item) => item.category))]
 
 const Menu = () => {
-  const [items, setItems] = useState(menu);
-  const [selectedItem, setSelectedItem] = useState(null);
+  const dispatch = useDispatch()
+  const products = useSelector(selectProducts)
+  const [items, setItems] = useState([])
+  const [selectedItem, setSelectedItem] = useState(null)
+
+  useEffect(()=> {
+    const fetchProducts = async () => {
+      try {
+        const productsFromServer = await productService.getAll()
+        dispatch(setProducts(productsFromServer))
+        setItems(productsFromServer)
+      } catch (error) {
+        console.error("Failed to fetch products:", error);
+        
+      }
+    }
+    fetchProducts()
+
+  }, [dispatch])
+
+  const allCategories = useMemo(() => {
+    return [
+      "All", 
+      ...new setItems(products.map(item => item.category))
+    ]
+  }, [products])
 
   const filterItems = (category) => {
     if (category === "All") {
-      setItems(menu);
-      return;
+      setItems(products)
+      return
     }
-    const newItems = menu.filter((item) => item.category === category);
-    setItems(newItems);
-  };
+    const filteredProducts = products.filter(
+      (item) => item.category === category
+    )
+
+    setItems(filteredProducts);
+  }
 
   return (
     <div className="menu-container">
@@ -39,10 +69,10 @@ const Menu = () => {
         <ItemInfo item={selectedItem} onClose={() => setSelectedItem(null)} />
       )}
     </div>
-  );
-};
+  )
+}
 
-export default Menu;
+export default Menu
 
 
 
