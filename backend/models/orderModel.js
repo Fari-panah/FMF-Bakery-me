@@ -76,10 +76,23 @@ const orderSchema = new Schema({
         enum: ["Processing", "Shipped", "Delivered", "Cancelled"],
         default : "Processing"
     }, 
-
-},
+    deliveryMethod: {
+    type: String,
+    enum: ["pickup", "delivery"],
+    required: true
+    }
+    
+ },
 { timestamps: true }
+   
 )
+orderSchema.set('toJSON', {
+    transform: (document, returnedObject) => {
+        returnedObject.id = returnedObject._id.toString()
+        delete returnedObject._id
+        delete returnedObject.__v
+    }
+    })
 const Order = mongoose.model("Order", orderSchema)
 
 module.exports = Order

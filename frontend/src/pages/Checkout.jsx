@@ -1,24 +1,74 @@
 import "./Checkout.css";
 import PayPalButton from "../components/Common/PayPalButton";
 import OrderSummary from "../components/Common/OrderSummary"
+import {
+    selectCartItems,
+    selectTotalPrice,
+    clearCart
+} from "../redux/slices/cartSlice"
+
+import {
+    selectCurrentUser
+} from "../redux/slices/authSlice"
+import { addOrder } from "../redux/slices/orderSlice"
+import {useDispatch, useSelector } from "react-redux"
+import orderService from "../../services/orderService"
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 const Checkout = () => {
     const navigate = useNavigate()
+    const dispatch = useDispatch()
+    const currentUser = useSelector(selectCurrentUser)
+    const cartItems = useSelector(selectCartItems)
+    const totalPrice = useSelector(selectTotalPrice)
+    const [loading, setLoading] = useState(false)
+    const [errorMessage, setErrorMessage] = useState(null)
     const [checkoutId, setCheckoutId] = useState(null)
+    const [deliveryMethod, setDeliveryMethod] = useState("pickup")
+    const [paymentMethod, setPaymentMethod] = useState("cash")
     const [shippingAddress, setShippingAddress] = useState({
-        firstName: "",
-        lastName: "",
         address:"",
         city: "",
         postalCode: "",
         country: "",
-        phone: ""
     })
-  const handleCheckout = (e) => {
-    e.preventDefault();
+  const handleCheckout = async(e) => {
+    e.preventDefault()
+     if (!currentUser?.token) {
+        navigate("/login")
+        return
+    }
 
-    console.log("Proceed to payment");
+    if (cartItems.length === 0) {
+        setErrorMessage("Your cart is empty")
+        return
+    }
+    try {
+      setLoading(true)
+
+      const orderData = {
+        user: currentUser,
+        orderItems: cartItems.map(item => ({
+          productId: item.id,
+          quantity: item.quantity
+        })),
+
+        deliveryMethod,
+
+        shippingAddress:
+          deliveryMethod === "delivery"
+              ? shippingAddress
+              : undefined,
+
+        paymentMethod
+
+         },
+      
+    } catch (error) {
+      
+    }
+
+    
   };
   const handlePaymentSuccess = (details) => {
     console.log("Payment Successful", details)

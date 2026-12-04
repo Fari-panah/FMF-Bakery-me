@@ -32,6 +32,7 @@ const cartSlice = createSlice({
                     quantity: 1
                 })
             }
+            saveCartToStorage(state)
         },
         removeFromCart: (state, action) => {
             state.cartItems = state.cartItems.
@@ -39,6 +40,7 @@ const cartSlice = createSlice({
         },
         clearCart: (state) => {
             state.cartItems = []
+            saveCartToStorage(state)
         },
 
         increaseQuantity: (state, action) => {
@@ -48,6 +50,7 @@ const cartSlice = createSlice({
             if(item){
                 item.quantity += 1
             }
+            saveCartToStorage(state)
 
         },
         decreaseQuantity: (state, action) => {

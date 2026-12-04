@@ -22,10 +22,10 @@ const Cart = ({showCart, toggleCart }) => {
       <div className="cart-buttons">
         <button className="continue-shopping" onClick={() => {
           console.log("✅ Continue Shopping Clicked! Navigating to Home.");
-          setShowCart(false);
+          toggleCart();
           navigate("/");
         }}>
-          Continue Shopping
+          Continue Shopping 
         </button>
 
         <Link to="/checkout" className="checkout">Check Out</Link>

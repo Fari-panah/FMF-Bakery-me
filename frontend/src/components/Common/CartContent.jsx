@@ -1,15 +1,36 @@
-import menuItems from "../../menuItems"
+//import menuItems from "../../menuItems"
+import productService from "../../../services/productService"
+import { selectCartItems,
+        removeFromCart,
+        increaseQuantity,
+        decreaseQuantity,
+        selectTotalPrice, } from "../../redux/slices/cartSlice";
+import { useDispatch, useSelector } from "react-redux"
 import "./Cart.css";
-const CartContent = () => {
+import { addToCart } from "../../redux/slices/cartSlice"
 
-  const updateQuantity = () => {}
+const CartContent = () => {
+  const dispatch = useDispatch()
+  const cartItems = useSelector(selectCartItems)
+  const totalPrice = useSelector(selectTotalPrice)
+
+  const handleIncrease = (id) => {
+    dispatch(increaseQuantity(id))
+  }
+
+  const handleDecrease = (id) => {
+    dispatch(decreaseQuantity(id))
+  }
+  const handleRemove = (id) => {
+    dispatch(removeFromCart(id))
+  }
   return (
     <div>
-        {menuItems.length === 0 ? (
+        {cartItems.length === 0 ? (
         <p className="empty-cart">Your cart is empty.</p>
       ) : (
         
-          menuItems.map((item) => (
+          cartItems.map((item) => (
             <div key={item.id} className="cart-item">
              
               <img
@@ -23,26 +44,24 @@ const CartContent = () => {
 
                 <div className="quantity-controls">
                   <button className="quantity-btn"
-                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                    onClick={() => handleDecrease(item.id)}
                     disabled={item.quantity === 1}
                   >-</button>
                  
                   <span className="quantity-number">{item.quantity}</span>
 
                   <button className="quantity-btn"
-                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                    onClick={() => handleIncrease(item.id)}
                   >+</button>
                 </div>
           
-                <button className="remove-button" onClick={() => removeFromCart(item.id)}>🗑️</button>
+                <button className="remove-button" onClick={() => handleRemove(item.id)}>🗑️</button>
                  <p className="cart-item-price">
                 € {item.price ? (item.price * item.quantity).toFixed(2) : "0.00"}
               </p>
               </div>
               <h3 className="subtotal">
-               Sub Total: € {menuItems.length > 0
-                  ? menuItems.reduce((total, item) => total + (item.price || 0) * item.quantity, 0).toFixed(2)
-                  : "0.00"}
+               Sub Total: € {totalPrice.toFixed(2)}
               </h3>
             </div >
           ))
