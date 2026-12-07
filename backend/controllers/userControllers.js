@@ -13,6 +13,7 @@ const getAllUsers = async (req, res) => {
 // add to database
 // POST /users
 const createUser = async (req, res) => {
+   console.log(req.user)
   try {
     const {name, email, phone, address, password, confirmPassword } = req.body
     if(!name || !email || !password || !confirmPassword) {

@@ -1,4 +1,4 @@
-const Order = require("../models/productModel")
+const Order = require("../models/orderModel")
 
 //get logged-in user orders
 const getOrders = async(req, res) => {
@@ -20,6 +20,28 @@ const getOrder = async (req, res) => {
         res.json(order)
     } catch (error) {
         console.log(error)
+        
+    }
+
+}
+
+const createOrder = async(req, res) => {
+    try {
+        const order = new Order({
+            user: req.user.id,
+            orderItems: req.body.orderItems,
+            shippingAddress: req.body.shippingAddress,
+            paymentMethod: req.body.paymentMethod,
+            deliveryMethod: req.body.deliveryMethod,
+            totalPrice: req.body.totalPrice,
+
+        })
+        const savedOrder = await order.save()
+        res.status(201).json(savedOrder)
+    } catch (error) {
+        res.status(500).json({
+        message: "Failed to create order",
+    })
         
     }
 }

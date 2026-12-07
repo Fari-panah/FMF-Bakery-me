@@ -13,4 +13,4 @@ const Categories = ({ categories, filterItems }) => {
   );
 };
 
-export default Categories;
+export default Categories

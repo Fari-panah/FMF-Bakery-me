@@ -66,10 +66,9 @@ const Checkout = () => {
       
     } catch (error) {
       
-    }
 
     
-  };
+  }
   const handlePaymentSuccess = (details) => {
     console.log("Payment Successful", details)
     navigate("/order-confirmation")

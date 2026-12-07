@@ -1,27 +1,10 @@
 import "./OrderSummary.css";
-
+import { useSelector } from "react-redux"
+import { selectCartItems, selectTotalPrice } from "../../redux/slices/cartSlice"
 const OrderSummary = () => {
-  const cartItems = [
-    {
-      id: 1,
-      name: "Croissant",
-      quantity: 2,
-      price: 4.50,
-      image: "/images/croissant.jpg"
-    },
-    {
-      id: 2,
-      name: "Chocolate Cake",
-      quantity: 1,
-      price: 12.00,
-      image: "/images/cake.jpg"
-    }
-  ];
-
-  const subtotal = cartItems.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
+  const cartItems = useSelector(selectCartItems)
+  const totalPrice = useSelector(selectTotalPrice)
+  
 
   return (
     <div className="order-summary">
@@ -56,10 +39,10 @@ const OrderSummary = () => {
 
       <div className="summary-row total">
         <span>Total</span>
-        <span>€ {subtotal.toFixed(2)}</span>
+        <span>€ {totalPrice.toFixed(2)}</span>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default OrderSummary;
+export default OrderSummary
