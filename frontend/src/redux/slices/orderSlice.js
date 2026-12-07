@@ -10,8 +10,25 @@ const orderSlice = createSlice({
     },
 
     reducers: {
+        setOrders: (state, action) => {
+            state.orders = action.payload;
+        },
 
-    }
-})
+        addOrder: (state, action) => {
+            state.orders.push(action.payload);
+        },
 
+        setOrderDetails: (state, action) => {
+            state.orderDetails = action.payload;
+        }
+
+            }
+        })
+
+
+export const {
+  setOrders,
+  addOrder,
+  setOrderDetails
+} = orderSlice.actions
 export default orderSlice.reducer

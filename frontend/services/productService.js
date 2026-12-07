@@ -1,14 +1,14 @@
 import axios from "axios"
-import { REACT_APP_API_URL } from "../apiConfig"
+import { REACT_APP_API_URL } from "../src/apiConfig"
 
 const baseUrl = `${REACT_APP_API_URL}/api/products`
 
 
-const getConfig = (token) =>{
+const getConfig = (token) => ({
     headers: {
       Authorization: `Bearer ${token}`
     }
-  }
+  })
 
 const create = async (newProduct, token) => {
     const response = await axios.post(baseUrl, newProduct, getConfig(token))

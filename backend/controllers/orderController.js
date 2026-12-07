@@ -47,5 +47,6 @@ const createOrder = async(req, res) => {
 }
 module.exports = {
     getOrder,
-    getOrders
+    getOrders,
+    createOrder
 }

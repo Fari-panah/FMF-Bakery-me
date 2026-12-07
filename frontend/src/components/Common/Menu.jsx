@@ -33,7 +33,7 @@ const Menu = () => {
   const allCategories = useMemo(() => {
     return [
       "All", 
-      ...new setItems(products.map(item => item.category))
+      ...new Set(products.map(item => item.category))
     ]
   }, [products])
 

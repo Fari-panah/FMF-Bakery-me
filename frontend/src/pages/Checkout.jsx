@@ -32,6 +32,7 @@ const Checkout = () => {
         postalCode: "",
         country: "",
     })
+
   const handleCheckout = async(e) => {
     e.preventDefault()
      if (!currentUser?.token) {
@@ -60,15 +61,24 @@ const Checkout = () => {
               ? shippingAddress
               : undefined,
 
-        paymentMethod
+        paymentMethod,
+        totalPrice,
 
-         },
+         }
+         const createdOrder = await orderService.create(
+          orderData,
+          currentUser.token
+        )
+         dispatch(addOrder(createdOrder))
+         dispatch(clearCart())
+         setLoading(false)
+         navigate("/order-confirmation")
       
     } catch (error) {
-      
-
+      setErrorMessage("Checkout failed")
     
   }
+}
   const handlePaymentSuccess = (details) => {
     console.log("Payment Successful", details)
     navigate("/order-confirmation")
@@ -89,62 +99,75 @@ const Checkout = () => {
             <input
               type="email"
               placeholder="user@example.com"
+              value={currentUser?.email || ""}
             />
           </div>
 
           <h3>Delivery</h3>
 
-          <div className="row">
-            <div className="form-group">
-              <label>First Name</label>
-              <input 
-                type="text"
-                value={shippingAddress.firstName} 
-                onChange={(e) => e.target.value}
-                />
-            </div>
-
-            <div className="form-group">
-              <label>Last Name</label>
-              <input 
-                type="text" 
-                value={shippingAddress.lastName}
-                onChange={(e) => e.target.value}/>
-            </div>
-          </div>
-
           <div className="form-group">
             <label>Address</label>
-            <input type="text" />
+            <input
+              type="text"
+              value={shippingAddress.address}
+              onChange={(e) =>
+                setShippingAddress({
+                  ...shippingAddress,
+                  address: e.target.value,
+                })
+              }
+            />
           </div>
 
           <div className="row">
             <div className="form-group">
               <label>City</label>
-              <input type="text" />
+              <input
+                type="text"
+                value={shippingAddress.city}
+                onChange={(e) =>
+                  setShippingAddress({
+                    ...shippingAddress,
+                    city: e.target.value,
+                  })
+                }
+              />
             </div>
 
             <div className="form-group">
               <label>Postal Code</label>
-              <input type="text" />
+              <input 
+                type="text"
+                value={shippingAddress.postalCode}
+                onChange={(e) => 
+                  setShippingAddress({
+                    ...shippingAddress,
+                    postalCode: e.target.value,
+
+                  })
+                } />
             </div>
           </div>
 
           <div className="form-group">
             <label>Country</label>
-            <input type="text" />
-          </div>
+            <input 
+                type="text"
+                value={shippingAddress.country}
+                onChange={(e) => 
+                  setShippingAddress({
+                    ...shippingAddress.address,
+                    country: e.target.value
+                  })
 
-          <div className="form-group">
-            <label>Phone</label>
-            <input type="text" />
+                }/>
           </div>
 
           <button type="submit" className="checkout-btn">
             Continue to Payment
           </button>
           <h3>Pay with Paypal</h3>
-          <PayPalButton  amount={100} onSuccess={handlePaymentSuccess} onError= {(err)=> alert("Payment failed. Try again.")}/>
+          <PayPalButton  amount={totalPrice} onSuccess={handlePaymentSuccess} onError= {(err)=> alert("Payment failed. Try again.")}/>
 
         </form>
       </div>
