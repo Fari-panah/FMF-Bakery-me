@@ -1,0 +1,107 @@
+/* Dark background behind modal */
+.item-info-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.6);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+/* Modal box */
+.item-info {
+  position: relative;
+
+  width: 90%;
+  max-width: 420px;
+
+  background: #fff;
+  border-radius: 12px;
+
+  padding: 20px;
+
+  text-align: center;
+
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Product image */
+.item-info-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* Product name */
+.item-info-name {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+/* Description */
+.item-info-description {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Price */
+.item-info-price {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #d62828;
+  margin-bottom: 20px;
+}
+
+/* Add button */
+.add-to-cart-btn {
+  border: none;
+  background: #d62828;
+  color: white;
+
+  padding: 12px 20px;
+  border-radius: 8px;
+
+  cursor: pointer;
+  font-size: 1rem;
+
+  transition: 0.3s;
+}
+
+.add-to-cart-btn:hover {
+  background: #b71c1c;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  background: transparent;
+  border: none;
+
+  font-size: 28px;
+  font-weight: bold;
+
+  cursor: pointer;
+  color: #333;
+}
+
+.close-btn:hover {
+  color: #d62828;
+}

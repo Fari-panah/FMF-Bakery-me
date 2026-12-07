@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux"
 import { addToCart } from "../../redux/slices/cartSlice"
-
+import "./ItemInfo.css"
 const ItemInfo = ({ item, onClose }) => {
    const dispatch = useDispatch()
 

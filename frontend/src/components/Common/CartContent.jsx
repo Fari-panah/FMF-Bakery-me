@@ -60,12 +60,16 @@ const CartContent = () => {
                 € {item.price ? (item.price * item.quantity).toFixed(2) : "0.00"}
               </p>
               </div>
-              <h3 className="subtotal">
-               Sub Total: € {totalPrice.toFixed(2)}
-              </h3>
+        
             </div >
+           
           ))
-          )}   
+           )} 
+          <div>
+               <h3 className="subtotal">
+               Sub Total: € {totalPrice.toFixed(2)}
+              </h3> 
+            </div>  
       
     </div>
   )}

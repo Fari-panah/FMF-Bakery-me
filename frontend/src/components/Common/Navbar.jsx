@@ -1,12 +1,16 @@
 import logo from '../../assets/Images/bakerylogo.png'
+import { useSelector } from "react-redux";
+import { selectTotalQuantity } from "../../redux/slices/cartSlice"
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router-dom"
 import Cart from "./Cart"
-import "./Navbar.css";
+import "./Navbar.css"
 
 const Navbar = () => {
     const [showCart, setShowCart] = useState(false)
     const [navDrawer, setNavDrawer] = useState(false)
+
+    const totalQuantity = useSelector(selectTotalQuantity)
 
     const toggleCart = () => {
     setShowCart(!showCart)
@@ -34,7 +38,16 @@ const Navbar = () => {
               <div className="icons">
                     <Link to="/admin">Admin</Link>
                     <i className="fas fa-search" name="Search"></i>
-                    <i className="fas fa-shopping-cart" name="Cart" onClick={toggleCart}></i>
+                    <div className="cart-icon" onClick={toggleCart}>
+                    <i className="fas fa-shopping-cart" name="Cart"></i>
+
+
+                    {totalQuantity > 0 && (
+                        <span className="cart-count">
+                            {totalQuantity}
+                        </span>
+                        )}
+                        </div>
                     {showCart && (
                         <Cart
                             showCart={showCart}

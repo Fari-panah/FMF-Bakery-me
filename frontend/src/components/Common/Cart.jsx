@@ -1,13 +1,19 @@
-import { useNavigate, Link } from "react-router-dom";
-import "./Cart.css";
-import CartContent from "./CartContent";
+import { useNavigate, Link } from "react-router-dom"
+import "./Cart.css"
+import CartContent from "./CartContent"
 
 
 const Cart = ({showCart, toggleCart }) => {
-    const navigate = useNavigate();
+    const navigate = useNavigate()
+
+    const handleContinueShopping = () => {
+      toggleCart()
+      navigate("/")
+    }
  
 
   return (
+  
     <div className="cart-container">
      
       <div className="cart-header">
@@ -15,16 +21,14 @@ const Cart = ({showCart, toggleCart }) => {
         <button className="close-button" onClick={toggleCart}>x</button>
       </div>
       {/*scrollable contents */}
-      <div>
+      <div className="cart-content">
         <CartContent />
       </div>
 
       <div className="cart-buttons">
-        <button className="continue-shopping" onClick={() => {
-          console.log("✅ Continue Shopping Clicked! Navigating to Home.");
-          toggleCart();
-          navigate("/");
-        }}>
+        <button className="continue-shopping" 
+          onClick={handleContinueShopping}
+        >
           Continue Shopping 
         </button>
 
@@ -33,7 +37,8 @@ const Cart = ({showCart, toggleCart }) => {
         
       
     </div>
-  );
-};
+    
+  )
+}
 
 export default Cart;
