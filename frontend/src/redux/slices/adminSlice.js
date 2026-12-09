@@ -4,7 +4,10 @@ const adminSlice = createSlice({
     name: "admin",
 
     initialState: {
-        users: []
+        users: [],
+        products:[],
+        orders:[],
+        selectedUser: null
     },
 
     reducers: {

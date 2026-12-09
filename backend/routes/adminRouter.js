@@ -5,7 +5,7 @@ const protect = require("../middleware/authMiddleware")
 const { getUsers, updateUser,
      deleteUser, getUserById, 
      getAllProduct, deleteProduct,
-     updateProduct, getAllOrder,
+     updateProduct, getAllOrder, createProduct,
      updateOrder, deleteOrder } = require("../controllers/adminController")
 
 
@@ -14,6 +14,7 @@ router.get("/users/:id", protect, adminOnly, getUserById)
 router.put("/users/:id", protect, adminOnly, updateUser)
 router.delete("/users/:id", protect, adminOnly, deleteUser)
 router.get("/products", protect, adminOnly, getAllProduct)
+router.post("/products", protect, adminOnly, createProduct)
 router.delete("/products/:id", protect, adminOnly, deleteProduct)
 router.put("/products/:id", protect, adminOnly, updateProduct)
 router.get("/orders", protect, adminOnly, getAllOrder)

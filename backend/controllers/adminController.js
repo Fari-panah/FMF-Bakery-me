@@ -122,6 +122,24 @@ const updateProduct = async(req, res) => {
     }
 
 }
+const createProduct = async (req, res) => {
+    try {
+        const {name, price, image, category,description} = req.body
+        const newProduct = new Product({
+            name,
+            price,
+            category,
+            description,
+            image
+        })
+        const savedProduct = await newProduct.save()
+        res.status(201).json(savedProduct)
+        
+    } catch (error) {
+        res.status(400).json({ message:"Failed to create product", error: error.message })
+        
+    }
+}
 
 const getAllOrder = async (req, res) => {
     try {
@@ -129,9 +147,7 @@ const getAllOrder = async (req, res) => {
         res.status(200).json(orders)
     } catch (error) {
         res.status(500).json({message: error.message})
-        
     }
-
 }
 const updateOrder = async (req, res) => {
     try {
@@ -145,7 +161,7 @@ const updateOrder = async (req, res) => {
         order.deliveredAt = 
             req.body.status === "Delivered"? Date.now() : order.deliveredAt
         const updatedOrder = await order.save()
-        res.json(updateOrder)
+        res.json(updatedOrder)
         
     } catch (error) {
         res.status(500).json({message: error.message})
@@ -172,5 +188,6 @@ module.exports = { getUsers, updateUser,
     deleteUser, getUserById, 
     getAllProduct, deleteProduct,
      updateProduct, getAllOrder,
-     updateOrder, deleteOrder
+     updateOrder, deleteOrder,
+     createProduct
      }

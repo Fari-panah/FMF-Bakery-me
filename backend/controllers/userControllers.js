@@ -44,7 +44,7 @@ const createUser = async (req, res) => {
       .status(400)
       .json({ message: "Failed to create user", error: error.message });
   }
-};
+}
 
 // GET /users/:userId
 const getUserById = async (req, res) => {
@@ -64,7 +64,7 @@ const getUserById = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: "Failed to retrieve user" });
   }
-};
+}
 
 // PUT /users/:userId
  const updateUser = async (req, res) => {
@@ -87,7 +87,7 @@ const getUserById = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: "Failed to update user" });
   }
-};
+}
 
 
 // DELETE /users/:userId
@@ -104,7 +104,7 @@ const deleteUser = async (req, res) => {
     if (user.role === "admin") {
       return res.status(403).json({
         message: "Admin account cannot be deleted",
-      });
+      })
 }
     if (user) {
       res.status(204).json({ message: "User deleted successfully" });
@@ -114,7 +114,7 @@ const deleteUser = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: "Failed to delete user" });
   }
-};
+}
 
 module.exports = {
   getAllUsers,
@@ -122,4 +122,4 @@ module.exports = {
   createUser,
   updateUser,
   deleteUser,
-};
+}
