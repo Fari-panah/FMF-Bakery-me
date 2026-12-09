@@ -20,8 +20,8 @@ const PayPalButton = ({ amount, onSuccess, onError }) => {
           });
         }}
         onApprove={(data, actions) => {
-          return actions.order.capture().then((details) => {
-            onSuccess(details);
+          return actions.order.capture().then((paypalData) => {
+            onSuccess(paypalData);
           });
         }}
         onError={(err) => {

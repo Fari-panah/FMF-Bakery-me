@@ -11,6 +11,7 @@ import UserManagment from "./components/Admin/UserManagement";
 import ProductManagement from "./components/Admin/ProductManagement";
 import EditProduct from "./components/Admin/EditProduct";
 import OrderManagement from "./components/Admin/OrderManagement";
+import OrderConfirmation from "./pages/OrderConfirmation";
 import { Provider } from "react-redux";
 import store from "./redux/store"
 import HomePage from "./pages/HomePage";
@@ -27,8 +28,8 @@ function App() {
         <Route path="/profile" element={<Profile />}/>
         <Route path="/checkout" element={<Checkout />}/>
         <Route path="/product/:id" element={<ItemInfo />}/>
-       {/*} <Route path="order-confirmation" element={<OrderCnfirmation />} />. */}
-        <Route  path="/my-orders" element={<MyOrders />}/>
+        <Route path="order-confirmation" element={<OrderConfirmation />} />
+        <Route path="/my-orders" element={<MyOrders />}/>
 
       {/*Admin layout */}
       <Route path="/admin" element={<AdminLayout />}>

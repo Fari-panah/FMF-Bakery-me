@@ -7,9 +7,7 @@ import {
     clearCart
 } from "../redux/slices/cartSlice"
 
-import {
-    selectCurrentUser
-} from "../redux/slices/authSlice"
+import { selectCurrentUser } from "../redux/slices/authSlice"
 import { addOrder } from "../redux/slices/orderSlice"
 import {useDispatch, useSelector } from "react-redux"
 import orderService from "../../services/orderService"
@@ -23,7 +21,6 @@ const Checkout = () => {
     const totalPrice = useSelector(selectTotalPrice)
     const [loading, setLoading] = useState(false)
     const [errorMessage, setErrorMessage] = useState(null)
-    const [checkoutId, setCheckoutId] = useState(null)
     const [deliveryMethod, setDeliveryMethod] = useState("pickup")
     const [paymentMethod, setPaymentMethod] = useState("cash")
     const [shippingAddress, setShippingAddress] = useState({
@@ -35,22 +32,31 @@ const Checkout = () => {
 
   const handleCheckout = async(e) => {
     e.preventDefault()
-     if (!currentUser?.token) {
-        navigate("/login")
-        return
-    }
 
     if (cartItems.length === 0) {
         setErrorMessage("Your cart is empty")
         return
     }
+     if (
+      deliveryMethod === "delivery" &&
+      (!shippingAddress.address ||
+        !shippingAddress.city ||
+        !shippingAddress.postalCode ||
+        !shippingAddress.country)
+    ) {
+      setErrorMessage("Please complete your delivery address")
+      return
+    }
+
     try {
       setLoading(true)
-
+      setErrorMessage(null)
       const orderData = {
-        user: currentUser,
         orderItems: cartItems.map(item => ({
           productId: item.id,
+          name: item.name,
+          image: item.image,
+          price: item.price,
           quantity: item.quantity
         })),
 
@@ -75,20 +81,57 @@ const Checkout = () => {
          navigate("/order-confirmation")
       
     } catch (error) {
-      setErrorMessage("Checkout failed")
-    
+        console.error(error)
+        setErrorMessage("Checkout failed")
+  }finally {
+    setLoading(false)
   }
 }
-  const handlePaymentSuccess = (details) => {
-    console.log("Payment Successful", details)
-    navigate("/order-confirmation")
+  const handlePaymentSuccess = async(paypalData) => {
+    console.log("Payment Successful", paypalData)
+    try {
+       const orderData = {
+        orderItems: cartItems.map(item => ({
+          productId: item.id,
+          quantity: item.quantity
+        })),
+
+        deliveryMethod,
+
+        shippingAddress:
+          deliveryMethod === "delivery"
+              ? shippingAddress
+              : undefined,
+
+        paymentMethod: "paypal",
+        totalPrice,
+
+         }
+        const createdOrder = await orderService.create(
+          orderData,
+          currentUser.token
+        )
+
+      dispatch(addOrder(createdOrder))
+      dispatch(clearCart())
+      navigate("/order-confirmation")
+      cartItems.paymentStatus= "paid"
+      
+    } catch (error) {
+      setErrorMessage("Order creation failed")
+      
+    }
   }
 
   return (
     <div className="checkout-container">
+       <OrderSummary />
 
       <div className="checkout-left">
         <h1>CHECKOUT</h1>
+         {errorMessage && (
+          <p className="error-message">{errorMessage}</p>
+        )}
 
         <form onSubmit={handleCheckout}>
 
@@ -100,12 +143,41 @@ const Checkout = () => {
               type="email"
               placeholder="user@example.com"
               value={currentUser?.email || ""}
+              readOnly
             />
           </div>
 
-          <h3>Delivery</h3>
+          <h3>Delivery Method</h3>
 
           <div className="form-group">
+            <label>
+              <input
+                type="radio"
+                value="pickup"
+                checked={deliveryMethod === "pickup"}
+                onChange={(e) => setDeliveryMethod(e.target.value)}
+              />
+              Pickup
+            </label>
+
+            <label>
+              <input
+                type="radio"
+                value="delivery"
+                checked={deliveryMethod === "delivery"}
+                onChange={(e) => setDeliveryMethod(e.target.value)}
+              />
+              Delivery
+            </label>
+              </div>
+
+              {/* Address: only for delivery */}
+              {deliveryMethod === "delivery" && (
+                <>
+              <h3>Delivery Address</h3>
+
+              <div className="form-group">
+
             <label>Address</label>
             <input
               type="text"
@@ -156,23 +228,57 @@ const Checkout = () => {
                 value={shippingAddress.country}
                 onChange={(e) => 
                   setShippingAddress({
-                    ...shippingAddress.address,
+                    ...shippingAddress,
                     country: e.target.value
                   })
 
                 }/>
           </div>
+           </>
+          )}
 
-          <button type="submit" className="checkout-btn">
-            Continue to Payment
+          {/* Payment Method */}
+          <h3>Payment Method</h3>
+
+          <div className="form-group">
+
+            <label>
+              <input
+                type="radio"
+                value="cash"
+                checked={paymentMethod === "cash"}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+              />
+              Cash
+            </label>
+
+            <label>
+              <input
+                type="radio"
+                value="card"
+                checked={paymentMethod === "card"}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+              />
+              Card at pickup/delivery
+            </label>
+
+          </div>
+
+          {/* Normal order submission */}
+          <button
+            type="submit"
+            className="checkout-btn"
+            disabled={loading}
+          >
+            {loading ? "Processing..." : "Place Order"}
           </button>
           <h3>Pay with Paypal</h3>
-          <PayPalButton  amount={totalPrice} onSuccess={handlePaymentSuccess} onError= {(err)=> alert("Payment failed. Try again.")}/>
+          <PayPalButton  amount={totalPrice} 
+            onSuccess={handlePaymentSuccess} 
+            onError= {(err)=> alert("Payment failed. Try again.")}/>
 
         </form>
       </div>
-      <OrderSummary />
-
      
 
     </div>

@@ -28,6 +28,25 @@ const orderItemSchema = new Schema({
 },
 {_id: false});
 
+const addressSchema = new Schema({
+    address: {
+        type: String,
+        required: true
+    },
+    city: {
+        type: String,
+        required: true
+    },
+    postalCode: {
+        type: String,
+        required: true
+    },
+    country: {
+        type: String,
+        required: true
+    }
+}, { _id: false })
+
 const orderSchema = new Schema({
     user: {
         type: mongoose.Schema.Types.ObjectId,
@@ -37,14 +56,14 @@ const orderSchema = new Schema({
     orderItems: [orderItemSchema],
 
     shippingAddress: {
-        address: { type: String, required: true },
-        city: { type: String, required: true },
-        postalCode: { type: String, required: true },
-        country: { type: String, required: true },
+        type: addressSchema,
+        required: function () {
+        return this.deliveryMethod === "delivery"
+        }
     },
      paymentMethod : {
         type: String,
-        enum: ["cash", "card", "online"],
+        enum: ["cash", "card", "paypal"],
         required: true,
     },
     totalPrice: {

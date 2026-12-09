@@ -1,5 +1,13 @@
 const jwt = require("jsonwebtoken");
 
+
+const getTokenFrom = req => {
+  const authorization = req.get('authorization')
+  if (authorization && authorization.startsWith('Bearer ')) {
+    return authorization.replace('Bearer ', '')
+  }
+  return null
+}
 const authMiddleware = (req, res, next) => {
   const token = getTokenFrom(req);
 
@@ -19,6 +27,7 @@ const authMiddleware = (req, res, next) => {
 
     next();
   } catch (error) {
+    console.error("JWT ERROR:", error.name, error.message)
     return res.status(401).json({
       error: "token invalid",
     });

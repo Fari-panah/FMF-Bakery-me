@@ -9,20 +9,20 @@ const getConfig = (token) => ({
     }
   })
 
-const getAll = async () => {
-     const response = await axios.get(baseUrl)
+const getAll = async (token) => {
+     const response = await axios.get(baseUrl, getConfig(token))
     return response.data
 
 }
 //fetch user orders
-const get = async (id)=> {
-    const response = await axios.get(`baseUrl/my-orders/${id}`)
+const getMyOrders = async (token)=> {
+    const response = await axios.get(`${baseUrl}/my-orders`, getConfig(token))
     return response.data
 
 }
 //fetch orders details by id
-const getOrderDetails = async (orderId) => {
-    const response = await axios.get(`baseUrl/${orderId}`)
+const getOrderDetails = async (orderId, token) => {
+    const response = await axios.get(`${baseUrl}/${orderId}`, getConfig(token))
     return response.data
 }
 
@@ -34,7 +34,7 @@ const create = async(orderData,token) => {
 
 export default {
   getAll,
-  get,
+  getMyOrders,
   getOrderDetails,
   create,
 }

@@ -8,6 +8,7 @@ const checkoutRouter = require("./routes/checkoutRouter")
 const orderRouter = require("./routes/orderRouter")
 const adminRouter = require("./routes/adminRouter")
 const loginRouter = require("./routes/loginRouter")
+const stripeRouter = require("./routes/stripeRouter")
 const {
     unknownEndpoint,
     errorHandler,
@@ -35,6 +36,7 @@ app.use("/api/login", loginRouter)
 app.use("/api/cart",cartRouter )
 app.use("/api/checkout", checkoutRouter)
 app.use("/api/orders", orderRouter )
+app.use("/api/stripe", stripeRouter)
 //admin routes
 app.use("/api/admin", adminRouter)
 

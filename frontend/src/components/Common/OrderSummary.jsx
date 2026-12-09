@@ -29,7 +29,7 @@ const OrderSummary = () => {
 
       <div className="summary-row">
         <span>Subtotal</span>
-        <span>€ {subtotal.toFixed(2)}</span>
+        <span>€ {totalPrice.toFixed(2)}</span>
       </div>
 
       <div className="summary-row">
@@ -38,7 +38,7 @@ const OrderSummary = () => {
       </div>
 
       <div className="summary-row total">
-        <span>Total</span>
+        <span>Total Price</span>
         <span>€ {totalPrice.toFixed(2)}</span>
       </div>
     </div>
