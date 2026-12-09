@@ -32,7 +32,12 @@ function App() {
         <Route path="/my-orders" element={<MyOrders />}/>
 
       {/*Admin layout */}
-      <Route path="/admin" element={<AdminLayout />}>
+      {/*route protection */}
+      <Route path="/admin" element={
+          currentUser?.role === "admin"
+          ? <AdminLayout />
+          : <Navigate to="/" />
+          }/>
       <Route index element={<AdminHomePage />}/>
       <Route path="users" element={<UserManagment/>}/>
       <Route path="products" element={<ProductManagement/>}/>
