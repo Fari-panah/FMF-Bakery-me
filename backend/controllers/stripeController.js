@@ -1,6 +1,9 @@
 const Stripe = require("stripe")
 
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY)
+if (!process.env.STRIPE_SECRET_KEY) {
+    throw new Error("STRIPE_SECRET_KEY is missing from backend .env")
+}
 
 const createStripePayment = async (req, res) => {
   try {

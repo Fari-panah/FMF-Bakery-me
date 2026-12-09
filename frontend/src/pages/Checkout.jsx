@@ -1,21 +1,26 @@
-import "./Checkout.css";
-import PayPalButton from "../components/Common/PayPalButton";
+import "./Checkout.css"
+import { useEffect } from "react"
+import PayPalButton from "../components/Common/PayPalButton"
 import OrderSummary from "../components/Common/OrderSummary"
 import {
     selectCartItems,
     selectTotalPrice,
     clearCart
 } from "../redux/slices/cartSlice"
-
+import StripeCardSection from "../components/Common/StripeCardSection"
+import stripeService from "../../services/stripeService"
 import { selectCurrentUser } from "../redux/slices/authSlice"
 import { addOrder } from "../redux/slices/orderSlice"
 import {useDispatch, useSelector } from "react-redux"
 import orderService from "../../services/orderService"
-import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useNavigate } from "react-router-dom"
+import { useState } from "react"
 const Checkout = () => {
     const navigate = useNavigate()
     const dispatch = useDispatch()
+    const [clientSecret, setClientSecret] = useState(null)
+    const [stripeLoading, setStripeLoading] = useState(false)
+    const [stripeError, setStripeError] = useState(null)
     const currentUser = useSelector(selectCurrentUser)
     const cartItems = useSelector(selectCartItems)
     const totalPrice = useSelector(selectTotalPrice)
@@ -29,9 +34,13 @@ const Checkout = () => {
         postalCode: "",
         country: "",
     })
-
+  //handleCheckout works only for Cash:
   const handleCheckout = async(e) => {
     e.preventDefault()
+
+    if (paymentMethod !== "cash") {
+        return
+    }
 
     if (cartItems.length === 0) {
         setErrorMessage("Your cart is empty")
@@ -87,6 +96,36 @@ const Checkout = () => {
     setLoading(false)
   }
 }
+//when the customer selects Card,with useeffect 
+//  asks the backend to create a PaymentIntent:
+useEffect(() => {
+  const loadPaymentIntent = async () => {
+    if (paymentMethod !== "card") {
+      setClientSecret(null)
+      return
+    }
+
+    try {
+      setStripeLoading(true)
+      setStripeError(null)
+      const response =
+        await stripeService.createPaymentIntent(
+          totalPrice,
+          currentUser.token
+        )
+
+      setClientSecret(response.clientSecret)
+    } catch (error) {
+      console.error("Stripe error:", error)
+      setStripeError("Could not initialize card payment")
+    }finally {
+            setStripeLoading(false)
+        }
+  }
+
+  loadPaymentIntent()
+}, [paymentMethod, totalPrice, currentUser?.token])
+
   const handlePaymentSuccess = async(paypalData) => {
     console.log("Payment Successful", paypalData)
     try {
@@ -115,7 +154,6 @@ const Checkout = () => {
       dispatch(addOrder(createdOrder))
       dispatch(clearCart())
       navigate("/order-confirmation")
-      cartItems.paymentStatus= "paid"
       
     } catch (error) {
       setErrorMessage("Order creation failed")
@@ -247,7 +285,9 @@ const Checkout = () => {
                 type="radio"
                 value="cash"
                 checked={paymentMethod === "cash"}
-                onChange={(e) => setPaymentMethod(e.target.value)}
+                onChange={(e) => 
+                  setPaymentMethod(e.target.value)
+            }
               />
               Cash
             </label>
@@ -257,12 +297,21 @@ const Checkout = () => {
                 type="radio"
                 value="card"
                 checked={paymentMethod === "card"}
-                onChange={(e) => setPaymentMethod(e.target.value)}
+                onChange={(e) => 
+                  setPaymentMethod(e.target.value)
+                }
               />
               Card at pickup/delivery
             </label>
 
           </div>
+          {paymentMethod === "card" && (
+          <div>
+            {paymentMethod === "card" && clientSecret && (
+              <StripeCardSection clientSecret={clientSecret} />
+            )}
+          </div>
+      )}
 
           {/* Normal order submission */}
           <button

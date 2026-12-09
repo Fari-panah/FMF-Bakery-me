@@ -1,3 +1,8 @@
+//This line loads environment variables from a .env file into process.env.
+//  It allows you to store sensitive information (like database credentials, 
+// API keys) separately from your code.
+require("dotenv").config(); //===const dotenv  = require("dotenv");//dotenv.config();
+//Needed For: Accessing sensitive data like MONGO_URI or PORT.
 const express = require("express");
 const app = express();
 const cors = require('cors');
@@ -14,13 +19,6 @@ const {
     errorHandler,
   } = require("./middleware/customMiddleware");
 const connectDB = require("./config/db");//Needed For: Connecting your backend to a database.
-
-
-//This line loads environment variables from a .env file into process.env.
-//  It allows you to store sensitive information (like database credentials, 
-// API keys) separately from your code.
-require("dotenv").config(); //===const dotenv  = require("dotenv");//dotenv.config();
-//Needed For: Accessing sensitive data like MONGO_URI or PORT.
 
 console.log("MONGO_URI:", process.env.MONGO_URI); // Debugging step
 connectDB();
