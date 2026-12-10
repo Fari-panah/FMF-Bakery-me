@@ -27,19 +27,12 @@ const Login = () => {
       //clear inputs
       setEmail("")
       setPassword("")
-      //navigate related to role
-      if (user.role === "admin") {
-          navigate("/admin/dashboard");
-        } else {
-          navigate("/");
-      }
+      navigate("/")
       
     } catch (error) {
       setError("Login failed")
-      
     }
-     
-  };
+  }
 
   return (
     <div>

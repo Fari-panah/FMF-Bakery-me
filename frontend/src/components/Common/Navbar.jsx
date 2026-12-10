@@ -1,6 +1,7 @@
 import logo from '../../assets/Images/bakerylogo.png'
 import { useSelector } from "react-redux";
 import { selectTotalQuantity } from "../../redux/slices/cartSlice"
+import { selectCurrentUser } from "../../redux/slices/authSlice"
 import { useState } from "react";
 import { Link } from "react-router-dom"
 import Cart from "./Cart"
@@ -11,6 +12,8 @@ const Navbar = () => {
     const [navDrawer, setNavDrawer] = useState(false)
 
     const totalQuantity = useSelector(selectTotalQuantity)
+    const currentUser = useSelector(selectCurrentUser)
+
 
     const toggleCart = () => {
     setShowCart(!showCart)
@@ -36,7 +39,9 @@ const Navbar = () => {
             </nav>
               {/* Icons Section */}
               <div className="icons">
+                {currentUser?.role === "admin" && (
                     <Link to="/admin">Admin</Link>
+                )}
                     <i className="fas fa-search" name="Search"></i>
                     <div className="cart-icon" onClick={toggleCart}>
                     <i className="fas fa-shopping-cart" name="Cart"></i>
