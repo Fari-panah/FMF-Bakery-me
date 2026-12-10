@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit"
+import { setProducts } from "./productsSlice"
 
 const adminSlice = createSlice({
     name: "admin",
@@ -36,7 +37,14 @@ const adminSlice = createSlice({
             if (state.selectedUser?.id === action.payload.id) {
                 state.selectedUser = action.payload
             }
-        }
+        },
+        setProducts: (state, action) => {
+            state.products = action.payload
+        },
+        setOrders: (state, action) => {
+            state.orders = action.payload
+        },
+
 
     }
 })
@@ -46,9 +54,13 @@ export const {
     setSelectedUser,
     deleteUser,
     updateUser,
+    setProducts,
+    setOrders,
 } = adminSlice.actions
 
 export default adminSlice.reducer
 
 export const selectUsers = (state) => state.admin.users
+export const selectProducts = (state) => state.admin.products
+export const selectOrders = (state) => state.admin.orders
 //export const selectSelectedUser = (state) => state.admin.selectedUser
