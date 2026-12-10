@@ -1,28 +1,64 @@
+import "./AdminSidebar.css"
 import { useDispatch } from "react-redux"
-import { Link,NavLink,useNavigate } from "react-router-dom"
+import { NavLink, useNavigate } from "react-router-dom"
+import { logOut } from "../../redux/slices/authSlice"
+
 const AdminSidebar = () => {
-    const navigate = useNavigate()
-    const dispatch = useDispatch
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
 
-    const handleLogout = () => {
-        dispatch(logout)
-        navigate("/")
+  const handleLogout = () => {
+    localStorage.removeItem("user")
+    dispatch(logOut())
+    navigate("/")
+  }
 
-    }
   return (
-    <div>
-        <nav>
-            <NavLink>
-                
-            </NavLink>
-        </nav>
+    <aside className="admin-sidebar">
+      <h2>Admin Panel</h2>
 
-        <Link to="/admin/products">Manage Products</Link>
-        <Link to="/admin/users">Manage Users</Link>
-        <Link to="/admin/orders">Manage Orders</Link>
-        <button onClick={handleLogout}>Logout</button>
-      
-    </div>
+      <nav className="sidebar-nav">
+        <NavLink
+          to="/admin/dashboard"
+          className={({ isActive }) =>
+            isActive ? "sidebar-link active" : "sidebar-link"
+          }
+        >
+          Dashboard
+        </NavLink>
+
+        <NavLink
+          to="/admin/products"
+          className={({ isActive }) =>
+            isActive ? "sidebar-link active" : "sidebar-link"
+          }
+        >
+          Products
+        </NavLink>
+
+        <NavLink
+          to="/admin/users"
+          className={({ isActive }) =>
+            isActive ? "sidebar-link active" : "sidebar-link"
+          }
+        >
+          Users
+        </NavLink>
+
+        <NavLink
+          to="/admin/orders"
+          className={({ isActive }) =>
+            isActive ? "sidebar-link active" : "sidebar-link"
+          }
+        >
+          Orders
+        </NavLink>
+      </nav>
+
+      <button className="logout-btn" onClick={handleLogout}>
+        Logout
+      </button>
+    </aside>
   )
 }
 

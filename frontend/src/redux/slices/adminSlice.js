@@ -1,5 +1,4 @@
 import { createSlice } from "@reduxjs/toolkit"
-import { setProducts } from "./productsSlice"
 
 const adminSlice = createSlice({
     name: "admin",
@@ -63,4 +62,16 @@ export default adminSlice.reducer
 export const selectUsers = (state) => state.admin.users
 export const selectProducts = (state) => state.admin.products
 export const selectOrders = (state) => state.admin.orders
+export const selectTotalRevenue = (state) =>
+  state.admin.orders.reduce(
+    (sum, order) => sum + order.totalPrice, 0)
+export const selectTotalUsers = (state) =>
+  state.admin.users.length
+
+export const selectTotalProducts = (state) =>
+  state.admin.products.length
+
+export const selectTotalOrders = (state) =>
+  state.admin.orders.length
+
 //export const selectSelectedUser = (state) => state.admin.selectedUser

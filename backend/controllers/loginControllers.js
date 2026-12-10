@@ -23,7 +23,8 @@ const login = async(req, res) => {
         }
         const userToken = {
             name: user.name,
-            id: user._id
+            id: user._id,
+            role: user.role
 
         }
         const token = jwt.sign(

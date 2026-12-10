@@ -1,4 +1,4 @@
-const jwt = require("jsonwebtoken");
+const jwt = require("jsonwebtoken")
 
 
 const getTokenFrom = req => {
@@ -14,14 +14,14 @@ const authMiddleware = (req, res, next) => {
   if (!token) {
     return res.status(401).json({
       error: "token missing",
-    });
+    })
   }
 
   try {
     const decodedToken = jwt.verify(
       token,
       process.env.SECRET
-    );
+    )
 
     req.user = decodedToken;
 
@@ -32,6 +32,6 @@ const authMiddleware = (req, res, next) => {
       error: "token invalid",
     });
   }
-};
+}
 
-module.exports = authMiddleware;
+module.exports = authMiddleware
