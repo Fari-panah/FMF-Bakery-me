@@ -51,7 +51,7 @@ FMF-Bakery-me/
 └── README.md
 ```
 
-## 👩‍💻 Author
+## 👩‍💻 Developer
 
 Farnaz Jamilpanah
 

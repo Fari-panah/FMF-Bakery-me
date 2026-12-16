@@ -4,6 +4,7 @@ import authService from "../../services/authService";
 import { useDispatch } from "react-redux"
 import { setCredentials } from "../redux/slices/authSlice"
 import "./LogIn.css"
+import loginImage from "../assets/Images/bg-login.jpg"
 
 const Login = () => {
   const navigate = useNavigate()
@@ -33,14 +34,21 @@ const Login = () => {
       setError("Login failed")
     }
   }
-
   return (
-    <div>
+    
+   <div className="login-page">
+     
       {error && <p className="error-message">{error}</p>}
+      <div className="login-image">
+        <img src={loginImage} alt="Bakery" />
+      </div>
 
-    <div className="login-page">
-      <div className="login-container">
-        <h2>Login</h2>
+    <div className="login-container">
+       <h2>Welcome Back!</h2>
+      <p className="login-subtitle">
+        Sign in to continue shopping for your favorite bakery treats.
+      </p>
+      <h2>Login</h2>
         <form onSubmit={handleFormSubmit}>
           <label>Email:</label>
           <input
@@ -61,8 +69,7 @@ const Login = () => {
         </p>
       </div>
     </div>
-    </div>
-  );
-};
+  )
+}
 
-export default Login;
+export default Login
