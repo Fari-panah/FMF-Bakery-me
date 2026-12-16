@@ -187,7 +187,7 @@ useEffect(() => {
 
           <h3>Delivery Method</h3>
 
-          <div className="form-group">
+          <div className="form-group radio-group">
             <label>
               <input
                 type="radio"
@@ -278,7 +278,7 @@ useEffect(() => {
           {/* Payment Method */}
           <h3>Payment Method</h3>
 
-          <div className="form-group">
+          <div className="form-group radio-group">
 
             <label>
               <input
@@ -313,18 +313,20 @@ useEffect(() => {
           </div>
       )}
 
-          {/* Normal order submission */}
+        
+         
+          <h3>Pay with Paypal</h3>
+          <PayPalButton  amount={totalPrice} 
+            onSuccess={handlePaymentSuccess} 
+            onError= {(err)=> alert("Payment failed. Try again.")}/>
+              {/* Normal order submission */}
           <button
             type="submit"
             className="checkout-btn"
             disabled={loading}
           >
-            {loading ? "Processing..." : "Place Order"}
-          </button>
-          <h3>Pay with Paypal</h3>
-          <PayPalButton  amount={totalPrice} 
-            onSuccess={handlePaymentSuccess} 
-            onError= {(err)=> alert("Payment failed. Try again.")}/>
+          {loading ? "Processing..." : "Place Order"}
+            </button>
 
         </form>
       </div>

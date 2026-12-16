@@ -7,7 +7,7 @@ const OrderSummary = () => {
   
 
   return (
-    <div className="order-summary">
+    <div className="order-summary checkout-right">
       <h2>Order Summary</h2>
 
       {cartItems.map((item) => (
