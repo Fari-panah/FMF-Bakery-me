@@ -68,7 +68,8 @@
 }
 
 .carousel-button {
-  background-color: #b55239;  /* Matching Promo Button */
+  /*background-color: #b55239; */
+  background-color: #e98248;
   color: white;
   border: none;
   padding: 10px 15px;
@@ -114,3 +115,109 @@
   }
 }
 
+
+/* Carousel arrows */
+.promo-overlay {
+  position: relative;
+}
+
+.promo-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.promo-arrow:hover {
+  background: #e98248;
+  border-color: #e98248;
+}
+
+.prev-arrow {
+  left: 15px;
+}
+
+.next-arrow {
+  right: 15px;
+}
+
+/* Slide content */
+.promo-content {
+  animation: slideFade 0.4s ease;
+}
+
+.promo-discount {
+  animation: slideFade 0.4s ease;
+}
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navigation dots */
+.promo-dots {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.promo-dot {
+  width: 9px;
+  height: 9px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.promo-dot.active {
+  width: 25px;
+  border-radius: 10px;
+  background: #f0a36f;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .promo-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+
+  .prev-arrow {
+    left: 8px;
+  }
+
+  .next-arrow {
+    right: 8px;
+  }
+
+  .promo-overlay {
+    padding-bottom: 65px;
+  }
+
+  .promo-dots {
+    bottom: 20px;
+  }
+}
