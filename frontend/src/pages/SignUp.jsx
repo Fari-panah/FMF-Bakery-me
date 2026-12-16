@@ -1,8 +1,10 @@
-import { useState } from "react";
-import { useNavigate, Link} from "react-router-dom";
-import authService from "../../services/authService";
+import { useState } from "react"
+import { useNavigate, Link} from "react-router-dom"
+import authService from "../../services/authService"
 import "./SignUP.css"
-import { setCredentials } from "../redux/slices/authSlice";
+import { setCredentials } from "../redux/slices/authSlice"
+import logo from '../assets/Images/bakerylogo.png'
+import loginImage from "../assets/Images/bg-login.jpg"
 function SignUp() {
     const navigate = useNavigate()
     const [name, setName] = useState("");
@@ -17,7 +19,7 @@ function SignUp() {
     const handleFormSubmit = async (e) => {
       e.preventDefault();
       try {
-        const newUser = await authService.register({
+       await authService.register({
         name,
         email,
         address,
@@ -47,13 +49,22 @@ function SignUp() {
         console.log("new user added:", json);
         navigate("/login");
 
-  }};
+  }}
   return (
-    <div>
+    <div className="signup-page">
       {error && <p className="error-message">{error}</p>}
+       <div className="signup-image">
+      <img src={loginImage} alt="Bakery" />
+    </div>
       <div className="signup-container">
             <div className="signup-form">
-                <h2>Personal Info</h2>
+                        <img
+                  src={logo}
+                  alt="Bakery Logo"
+                  className="signup-logo"
+                />
+
+                <h2>Create Account</h2>
                 <form onSubmit={handleFormSubmit}>
                     <label>Full Name:</label>
                     <input 

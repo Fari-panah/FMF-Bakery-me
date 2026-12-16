@@ -1,73 +1,230 @@
-/*----------------------------------signup page-------------*/
-/* Signup Page Background */
+
+/* ----------------------- SIGNUP PAGE ----------------------- */
+.signup-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px 20px;
+  box-sizing: border-box;
+}
+
+.signup-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.signup-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.signup-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 22, 20, 0.18);
+  z-index: 1;
+  pointer-events: none;
+}
+
+
 .signup-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background: url('./assets/Images/bg-login.jpg') no-repeat center center/cover;
-  }
-  
-  /* Form Wrapper */
-  .signup-form {
-    background: rgba(255, 255, 255, 0.95);
-    padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
-    width: 350px;
-    text-align: center;
-  }
-  
-  /* Form Labels */
-  .signup-form label {
-    display: block;
-    text-align: left;
-    font-weight: bold;
-    margin-top: 10px;
-  }
-  
-  /* Input Fields */
-  .input-field {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    font-size: 1rem;
-    outline: none;
-  }
-  
-  /* Submit Button */
-  .submit-btn {
-    width: 100%;
-    padding: 10px;
-    background: linear-gradient(90deg, #d896ff, #8a2be2);
-    border: none;
-    color: white;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 15px;
-    transition: background 0.3s ease-in-out;
-  }
-  
-  .submit-btn:hover {
-    background: linear-gradient(90deg, #8a2be2, #d896ff);
-  }
-  
-  /* Login Link */
-  .login-link {
-    color: #8a2be2;
-    font-weight: bold;
-    text-decoration: none;
-  }
-  
-  .login-link:hover {
-    text-decoration: underline;
-  }
-  .error-message {
-  color: red;
+  background: url('./assets/Images/bg-login.jpg')
+    no-repeat center center / cover;
+}
+
+/* Signup card */
+
+.signup-form {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 440px;
+
+  padding: clamp(25px, 4vw, 40px);
+
+  background: rgba(64, 62, 62, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Logo */
+
+.signup-logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  margin: 0 auto 8px;
+}
+
+/* Heading */
+
+.signup-form h2 {
+  color: #fff4e8;
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 4vw, 32px);
+  margin: 10px 0 20px;
+}
+
+/* Form */
+
+.signup-form form {
+  width: 100%;
+}
+
+.signup-form label {
+  display: block;
+  text-align: left;
+  font-weight: bold;
+  color: #fff4e8;
+  margin-top: 12px;
+}
+
+/* Inputs */
+
+.signup-form .input-field {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 6px 0;
+
+  background: #fff9f2;
+  color: #3e2c23;
+
+  border: 1px solid #d9c8b8;
+  border-radius: 8px;
+
+  font-size: 15px;
+  box-sizing: border-box;
+
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.signup-form .input-field:focus {
+  outline: none;
+  border-color: #f08a4b;
+  box-shadow: 0 0 0 3px rgba(240, 138, 75, 0.2);
+}
+
+/* Signup button */
+
+.signup-form .submit-btn {
+  width: 100%;
+  padding: 12px;
+
+  background: #f08a4b;
+  border: none;
+  color: white;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 18px;
+
+  transition: background 0.2s, transform 0.2s;
+}
+
+.signup-form .submit-btn:hover {
+  background: #d96d32;
+  transform: translateY(-1px);
+}
+
+/* Login link */
+
+.signup-form p {
+  color: #fff4e8;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+.signup-form .login-link {
+  color: #ff9a59;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup-form .login-link:hover {
+  color: #ffc08e;
+  text-decoration: underline;
+}
+
+/* Error message */
+
+.signup-form .error-message {
+  color: #ffb4a9;
   font-size: 14px;
-  margin-bottom: 10px;
+  margin: 10px 0;
+}
+
+/* ----------------------- TABLET ----------------------- */
+
+@media (max-width: 768px) {
+  .signup-container {
+    padding: 25px 20px;
+  }
+
+  .signup-form {
+    max-width: 420px;
+  }
+}
+
+/* ----------------------- MOBILE ----------------------- */
+
+@media (max-width: 480px) {
+  .signup-container {
+    padding: 20px 15px;
+  }
+
+  .signup-form {
+    max-width: 100%;
+    padding: 25px 22px;
+    border-radius: 14px;
+  }
+
+  .signup-form h2 {
+    font-size: 26px;
+  }
+
+  .signup-form .input-field {
+    padding: 11px 12px;
+    font-size: 16px;
+  }
+
+  .signup-form .submit-btn {
+    padding: 12px;
+  }
+}
+
+/* ----------------------- SMALL MOBILE ----------------------- */
+
+@media (max-width: 360px) {
+  .signup-container {
+    padding: 15px 10px;
+  }
+
+  .signup-form {
+    padding: 22px 16px;
+  }
 }

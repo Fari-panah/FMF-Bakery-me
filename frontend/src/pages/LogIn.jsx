@@ -5,6 +5,7 @@ import { useDispatch } from "react-redux"
 import { setCredentials } from "../redux/slices/authSlice"
 import "./LogIn.css"
 import loginImage from "../assets/Images/bg-login.jpg"
+import logo from '../assets/Images/bakerylogo.png'
 
 const Login = () => {
   const navigate = useNavigate()
@@ -48,7 +49,12 @@ const Login = () => {
       <p className="login-subtitle">
         Sign in to continue shopping for your favorite bakery treats.
       </p>
-      <h2>Login</h2>
+          <img
+        src={logo}
+        alt="Bakery Logo"
+        className="login-logo"
+      />
+
         <form onSubmit={handleFormSubmit}>
           <label>Email:</label>
           <input
