@@ -19,7 +19,7 @@ const AdminSidebar = () => {
 
       <nav className="sidebar-nav">
         <NavLink
-          to="/admin/dashboard"
+          to="/admin"
           className={({ isActive }) =>
             isActive ? "sidebar-link active" : "sidebar-link"
           }

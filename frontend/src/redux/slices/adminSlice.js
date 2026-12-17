@@ -37,6 +37,18 @@ const adminSlice = createSlice({
                 state.selectedUser = action.payload
             }
         },
+        deleteProduct: (state, action) => {
+            state.products = state.products.filter(
+                product => product.id !== action.payload
+            )
+        },
+        updateProduct: (state, action) => {
+            state.products = state.products.map(
+                product => product.id === action.payload.id
+                ? action.payload
+                : product
+            )
+        },
         setProducts: (state, action) => {
             state.products = action.payload
         },
@@ -52,6 +64,8 @@ export const {
     setUsers,
     setSelectedUser,
     deleteUser,
+    deleteProduct,
+    updateProduct,
     updateUser,
     setProducts,
     setOrders,
