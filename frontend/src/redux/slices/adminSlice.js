@@ -56,6 +56,16 @@ const adminSlice = createSlice({
             state.orders = action.payload
         },
 
+        updateOrder: (state, action) => {
+            const updatedOrder = action.payload
+
+            state.orders = state.orders.map(order =>
+                order.id === updatedOrder.id
+                ? updatedOrder
+                : order
+            )
+            },
+
 
     }
 })
@@ -69,6 +79,7 @@ export const {
     updateUser,
     setProducts,
     setOrders,
+    updateOrder
 } = adminSlice.actions
 
 export default adminSlice.reducer

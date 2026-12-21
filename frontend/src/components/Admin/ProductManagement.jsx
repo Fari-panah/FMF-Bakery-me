@@ -2,7 +2,7 @@ import "./ProductManagement.css"
 import { useState, useEffect } from "react"
 import { useSelector, useDispatch} from "react-redux"
 import { selectCurrentUser } from "../../redux/slices/authSlice"
-import { selectProducts, setProducts, deleteProduct, updateProduct} from "../../redux/slices/adminSlice"
+import { selectProducts, setProducts, deleteProduct } from "../../redux/slices/adminSlice"
 import adminService from "../../../services/adminService"
 import { useNavigate } from "react-router-dom"
 
@@ -28,7 +28,7 @@ const ProductManagement = () => {
               setErrorMessage("Validation error!")
             }
       } catch (error) {
-        setErrorMessage("Failed to fetch users")
+        setErrorMessage("Failed to fetch products")
         
       }finally{
             setLoading(false)
@@ -60,6 +60,11 @@ const ProductManagement = () => {
   return (
     <div>
       <h1>Product Management</h1>
+      {errorMessage && (
+      <p className="error-message" role="alert">
+        {errorMessage}
+      </p>
+    )}
       <table>
         <thead>
           <tr>

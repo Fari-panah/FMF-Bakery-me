@@ -1,88 +1,67 @@
-import "./OrderManagement"
-import { useState } from "react"
-const API_URL = "/api/orders";
+import "./OrderManagement.css"
+import { useState, useEffect } from "react"
+import adminService from "../../../services/adminService"
+import { useSelector, useDispatch} from "react-redux"
+import { selectCurrentUser } from "../../redux/slices/authSlice"
+import { setOrders, selectOrders, updateOrder} from "../../redux/slices/adminSlice"
+import { useNavigate } from "react-router-dom"
+
 
 const OrderManagement = () => {
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [updatingId, setUpdatingId] = useState(null);
-
-  // GET all orders
+  const [errorMessage, setErrorMessage] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const orders = useSelector(selectOrders)
+  const currentUser = useSelector(selectCurrentUser)
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const token = currentUser?.token
+  const isAdmin = currentUser?.role === "admin"
+  // fetch orders from backend
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        setLoading(true);
-        setError("");
-
-        const token = localStorage.getItem("token");
-
-        const response = await fetch(API_URL, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch orders");
-        }
-
-        const data = await response.json();
-        setOrders(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
+         if (isAdmin && token){
+                  setLoading(true)
+                  const orders = await adminService.getAllOrder(token)
+                  dispatch(setOrders(orders))
+                }else{
+                      setLoading(false)
+                      setErrorMessage("Validation error!")
+                    }
+              } catch (error) {
+                setErrorMessage("Failed to fetch orders")
+                
+              }finally{
+                    setLoading(false)
+                }}
+                fetchOrders()
+        
+          }, [isAdmin, token, dispatch])
       }
-    };
-
-    fetchOrders();
-  }, []);
-
+   
   // PUT: Update order status
   const updateOrderStatus = async (orderId, newStatus) => {
+    if (!isAdmin || !token) {
+    setErrorMessage("You are not authorized.")
+    return
+  }
     try {
-      setUpdatingId(orderId);
-      setError("");
+      setUpdatingId(orderId)
+       setErrorMessage(null)
 
-      const token = localStorage.getItem("token");
+     const updatedOrder = await adminService.updateOrder(
+      { status: newStatus },
+      orderId,
+      token
+    )
 
-      const response = await fetch(
-        `${API_URL}/${orderId}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            status: newStatus,
-          }),
-        }
-      );
+    dispatch(updateOrder(updatedOrder))
 
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-
-        throw new Error(
-          data.message || "Failed to update order status"
-        );
-      }
-
-      // Update the table without reloading the page
-      setOrders((prevOrders) =>
-        prevOrders.map((order) =>
-          (order.id || order._id) === orderId
-            ? { ...order, status: newStatus }
-            : order
-        )
-      );
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setUpdatingId(null);
-    }
-  };
+  } catch (error) {
+    setErrorMessage("Failed to update order status.")
+  } finally {
+    setUpdatingId(null)
+  }}
 
   // Display price in euros
   const formatPrice = (price) => {
@@ -93,7 +72,7 @@ const OrderManagement = () => {
     <div className="order-management">
       <h1>Order Management</h1>
 
-      {error && (
+      {errorMessage && (
         <p className="order-error" role="alert">
           {error}
         </p>
@@ -195,6 +174,6 @@ const OrderManagement = () => {
       </div>
     </div>
   );
-};
+
 
 export default OrderManagement;
