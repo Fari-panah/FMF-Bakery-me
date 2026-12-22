@@ -24,7 +24,7 @@
 
 .sidebar-link {
   text-decoration: none;
-  color: #e2e8f0;
+  color: #e5e5e5;
   padding: 12px 15px;
   border-radius: 8px;
   transition: all 0.3s ease;
@@ -37,7 +37,7 @@
 }
 
 .sidebar-link.active {
-  background-color: #2563eb;
+  background-color: #181b1f;;
   color: white;
 }
 

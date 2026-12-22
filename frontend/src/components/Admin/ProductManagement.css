@@ -29,14 +29,14 @@
 
 /* Table header */
 .product-table thead {
-  background-color: #f1f2f4;
+  background-color: rgba(0, 0, 0, 0.8);
 }
 
 .product-table th {
   padding: 18px 20px;
   font-size: 13px;
   font-weight: 700;
-  color: #444;
+  color: white;
 }
 
 /* Table rows */

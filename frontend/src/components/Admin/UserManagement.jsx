@@ -76,62 +76,67 @@ const UserManagment = () => {
 
         <table className="user-table">
             <thead>
-                <tr>
-                    <th>Full Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Address</th>
-                    <th>Joined Date</th>
-                    <th>Last Active</th>
-                    <th>Actions:delete, view orders</th>
-                </tr>
-            </thead>
-            <tbody>
-                {loading ? (
-                            <tr>
-                                <td colSpan={7} className="empty-state">
-                                    Loading users...
-                                </td>
-                            </tr>
-                ): users.length === 0 ? (
-                    <tr>
-                        <td colSpan={7} className="empty-state">
-                                    No users found.
-                                </td>
-                    </tr>
-                ): (
-                    users.map(user => (
-                        <tr key={user.id}>
-                            <td>
-                                {user.name}
-                            </td>
-                            <td>{user.email}</td>
-                            <td>{user.phone}</td>
-                            <td>{user.address}</td>
-                            <td>
-                                {user.createdAt
-                                    ? new Date(user.createdAt)
-                                        .toLocaleDateString("en-GB")
-                                    : "N/A"
-                                }
-                                 <div className="user-actions">
+  <tr>
+    <th>Full Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Address</th>
+    <th>Joined Date</th>
+    <th>Last Active</th>
+    <th>Actions</th>
+  </tr>
+</thead>
 
-                                    <button
-                                        className="delete-btn"
-                                        onClick={() =>
-                                            handleDeleteUser(user)
-                                        }
-                                    >
-                                        Delete
-                                    </button>
+<tbody>
+  {loading ? (
+    <tr>
+      <td colSpan={7} className="empty-state">
+        Loading users...
+      </td>
+    </tr>
+  ) : users.length === 0 ? (
+    <tr>
+      <td colSpan={7} className="empty-state">
+        No users found.
+      </td>
+    </tr>
+  ) : (
+    users.map((user) => (
+      <tr key={user.id}>
+        <td>{user.name}</td>
 
-                                </div>
-                            </td>
-                        </tr>
-                    ))
-                )}
+        <td>{user.email}</td>
 
-            </tbody>
+        <td>{user.phone || "N/A"}</td>
+
+        <td>{user.address || "N/A"}</td>
+
+        <td>
+          {user.createdAt
+            ? new Date(user.createdAt).toLocaleDateString("en-GB")
+            : "N/A"}
+        </td>
+
+        <td>
+          {user.lastActive
+            ? new Date(user.lastActive).toLocaleDateString("en-GB")
+            : "N/A"}
+        </td>
+
+        <td>
+          <div className="user-actions">
+            <button
+              className="delete-btn"
+              onClick={() => handleDeleteUser(user)}
+            >
+              Delete
+            </button>
+          </div>
+        </td>
+      </tr>
+    ))
+  )}
+</tbody>
         </table>
         </div>
     </div>

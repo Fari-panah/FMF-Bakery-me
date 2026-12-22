@@ -1,10 +1,26 @@
 .admin-layout {
   display: flex;
+  width: 100%;
   min-height: 100vh;
+  min-width: 0;
 }
 
 .admin-content {
   flex: 1;
+  min-width: 0;
   padding: 20px;
-  background-color: #f4f4f4;
+  box-sizing: border-box;
+  background-color: #e8f0fa;
+}
+
+@media (max-width: 768px) {
+  .admin-content {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-content {
+    padding: 10px;
+  }
 }
