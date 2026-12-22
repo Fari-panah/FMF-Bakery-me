@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom"
 const OrderManagement = () => {
   const [errorMessage, setErrorMessage] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [updatingId, setUpdatingId] = useState(null)
   const orders = useSelector(selectOrders)
   const currentUser = useSelector(selectCurrentUser)
   const dispatch = useDispatch()
@@ -74,7 +75,7 @@ const OrderManagement = () => {
 
       {errorMessage && (
         <p className="order-error" role="alert">
-          {error}
+          {errorMessage}
         </p>
       )}
 
