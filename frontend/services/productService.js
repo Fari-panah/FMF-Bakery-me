@@ -1,8 +1,7 @@
 import axios from "axios"
-import { REACT_APP_API_URL } from "../src/apiConfig"
-
-const baseUrl = `${REACT_APP_API_URL}/api/products`
-
+//import { REACT_APP_API_URL } from "../src/apiConfig"
+//const baseUrl = `${REACT_APP_API_URL}/api/products`
+const baseUrl = '/api/products'
 
 const getConfig = (token) => ({
     headers: {

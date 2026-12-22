@@ -3,11 +3,10 @@
 // API keys) separately from your code.
 require("dotenv").config(); //===const dotenv  = require("dotenv");//dotenv.config();
 //Needed For: Accessing sensitive data like MONGO_URI or PORT.
-const express = require("express");
-const app = express();
-const cors = require('cors');
-const productRouter = require("./routes/productRouter");
-const userRouter = require("./routes/userRouter");
+const express = require("express")
+const app = express()
+const productRouter = require("./routes/productRouter")
+const userRouter = require("./routes/userRouter")
 const cartRouter = require("./routes/cartRouter")
 const checkoutRouter = require("./routes/checkoutRouter")
 const orderRouter = require("./routes/orderRouter")
@@ -21,8 +20,9 @@ const {
 const connectDB = require("./config/db");//Needed For: Connecting your backend to a database.
 
 console.log("MONGO_URI:", process.env.MONGO_URI); // Debugging step
-connectDB();
-app.use(cors());//allows backend communicate with frontend
+connectDB()
+app.use(express.static('dist'))
+//app.use(cors());//allows backend communicate with frontend
 
 
 // Middleware to parse JSON
