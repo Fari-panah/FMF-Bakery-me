@@ -143,7 +143,7 @@ const AdminHomePage = () => {
 
     <tbody>
       {orders.slice(0, 5).map((order) => (
-        <tr key={order._id}>
+        <tr key={order.id}>
           <td>{order.id}</td>
           <td>{order.user?.name}</td>
           <td>€{order.totalPrice}</td>

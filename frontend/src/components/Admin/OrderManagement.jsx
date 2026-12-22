@@ -37,7 +37,7 @@ const OrderManagement = () => {
                 fetchOrders()
         
           }, [isAdmin, token, dispatch])
-      }
+      
    
   // PUT: Update order status
   const updateOrderStatus = async (orderId, newStatus) => {
@@ -66,7 +66,7 @@ const OrderManagement = () => {
   // Display price in euros
   const formatPrice = (price) => {
     return `€${Number(price).toFixed(2)}`;
-  };
+  }
 
   return (
     <div className="order-management">
@@ -105,8 +105,8 @@ const OrderManagement = () => {
               </tr>
             ) : (
               orders.map((order) => {
-                const orderId = order.id || order._id;
-                const isUpdating = updatingId === orderId;
+                const orderId = order.id 
+                const isUpdating = updatingId === orderId
 
                 return (
                   <tr key={orderId}>
@@ -173,7 +173,7 @@ const OrderManagement = () => {
         </table>
       </div>
     </div>
-  );
+  )}
 
 
-export default OrderManagement;
+export default OrderManagement

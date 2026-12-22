@@ -58,14 +58,15 @@ const ProductManagement = () => {
 
   }
   return (
-    <div>
+    <div className="product-management">
       <h1>Product Management</h1>
       {errorMessage && (
-      <p className="error-message" role="alert">
+      <p className="product-error" role="alert">
         {errorMessage}
       </p>
     )}
-      <table>
+     <div className="product-table-wrapper">
+      <table className="product-table">
         <thead>
           <tr>
             <th>Name</th>
@@ -77,7 +78,7 @@ const ProductManagement = () => {
         <tbody>
            {loading ? (
                     <tr>
-                        <td colSpan={7} className="empty-state">
+                        <td colSpan={4} className="empty-state">
                             Loading products...
                         </td>
                     </tr>
@@ -90,16 +91,32 @@ const ProductManagement = () => {
                 ): (
              products.map(product => (
              <tr key={product.id}>
-              <td>{product.name}</td>
+              <td className="product-name">{product.name}</td>
               <td>{product.price}</td>
               <td>{product.category}</td>
-              <td><button onClick={() => handleDeleteProduct(product)}>Delete</button></td>
-              <td><button onClick={() => handleEditProduct(product)}>Edit</button></td>
+              <td>
+  <div className="product-actions">
+    <button
+      className="product-edit-btn"
+      onClick={() => handleEditProduct(product)}
+    >
+      Edit
+    </button>
+
+    <button
+      className="product-delete-btn"
+      onClick={() => handleDeleteProduct(product)}
+    >
+      Delete
+        </button>
+      </div>
+    </td>
               
              </tr>)
           ))}
         </tbody>
       </table>
+      </div>
       
     </div>
   )

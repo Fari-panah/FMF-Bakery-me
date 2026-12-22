@@ -2,8 +2,9 @@ import { useState, useEffect } from "react"
 import { useSelector, useDispatch} from "react-redux"
 import { selectProducts,  updateProduct } from "../../redux/slices/adminSlice"
 import { selectCurrentUser } from "../../redux/slices/authSlice"
-import { useParams, useNavigate} from "react-router-dom";
-import adminService from "../../services/adminService"
+import { useParams, useNavigate} from "react-router-dom"
+import adminService from "../../../services/adminService"
+import uploadImageToCloudinary from "../../utils/uploadImage"
 import "./EditProduct.css"
 
 const EditProduct = () => {
@@ -14,6 +15,10 @@ const EditProduct = () => {
   const { id } = useParams()
   const products = useSelector(selectProducts)
   const product = products.find(p => p.id === id)
+  // Add here
+  console.log("URL ID:", id) 
+  console.log("Redux products:", products)
+  console.log("Selected product:", product)
   const [formData, setFormData] = useState({
         name: "",
         description: "",
@@ -23,6 +28,13 @@ const EditProduct = () => {
     })
   const [error, setError] = useState(null)
   const [saving, setSaving] = useState(false)
+  const [isUploading, setIsUploading] = useState(false)
+  //state for the selected image.//store the selected file until 
+  // the admin clicks Update Product.
+  const [imageFile, setImageFile] = useState(null)
+  //let the Admin see the image before saving
+  //const [imagePreview, setImagePreview] = useState(null)
+  
 
   useEffect(() => {
     if (product) {
@@ -40,7 +52,18 @@ const EditProduct = () => {
   const handleUploadImage = (e) => {
         const file = e.target.files[0]
         console.log(file)
-    }
+        if (!file) return 
+
+        if (file.size > 5 * 1024 * 1024) {
+          setError("Image must be smaller than 5MB.")
+          return
+        }
+
+        setImageFile(file)
+        setImagePreview(URL.createObjectURL(file))
+        setError(null)
+        }
+    
     const handleChange = (e) => {
       const { name, value } = e.target
 
@@ -49,6 +72,7 @@ const EditProduct = () => {
         [name]: value
       }))
     }
+
 
     const handleSubmit = async(e) => {
       e.preventDefault()
@@ -70,9 +94,21 @@ const EditProduct = () => {
         setSaving(true)
         setError(null)
 
+        let imageUrl = formData.image
+
+        // Upload new image only if admin selected one
+        if (imageFile) {
+          setUploading(true)
+
+          imageUrl = await uploadImageToCloudinary(imageFile)
+
+          setUploading(false)
+        }
+
         const updatedData = {
           ...formData,
           price,
+          image: imageUrl
       }
 
       const updatedProduct = await adminService.updateProduct(
@@ -159,7 +195,8 @@ const EditProduct = () => {
             <label htmlFor="image">Upload Image</label>
             <input
               type="file"
-              value={formData.image}
+              id="image"
+              accept="image/*"
               onChange={handleUploadImage}
             />
           </div>
@@ -168,8 +205,12 @@ const EditProduct = () => {
             <div className="edit-product-image-section">
               <p>Current Product Image</p>
               <div className="edit-product-preview" >
-                {Product.image.map((image, index)=> <img src={image.url}/>)}
-
+                {product?.image && (
+                <img
+                  src={product.image}
+                  alt={product.name}
+                />
+              )}
              </div>
              </div>
           <button
@@ -187,3 +228,4 @@ const EditProduct = () => {
 }
 
 export default EditProduct
+
