@@ -19,15 +19,15 @@ const getAll = async () => {
     return response.data
 }
 const get = async (id) => {
-    const response = await axios.get(`baseUrl/${id}`)
+    const response = await axios.get(`${baseUrl}/${id}`)
     return response.data
 }
 const update = async (updatedProduct, id, token) => {
-    const response = await axios.put(`baseUrl/${id}`, updatedProduct,  getConfig(token))
+    const response = await axios.put(`${baseUrl}/${id}`, updatedProduct,  getConfig(token))
     return response.data
 }
 const remove = async (id, token) => {
-    const response = await axios.delete(`baseUrl/${id}`, getConfig(token))
+    const response = await axios.delete(`${baseUrl}/${id}`, getConfig(token))
     return response.data
 }
 
