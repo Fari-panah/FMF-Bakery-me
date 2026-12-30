@@ -30,6 +30,7 @@ const App = () => {
         <Route path="/product/:id" element={<ItemInfo />}/>
         <Route path="order-confirmation" element={<OrderConfirmation />} />
         <Route path="/my-orders" element={<MyOrders />}/>
+        <Route path="/find-store"/>
 
       {/*Admin layout */}
       {/*route protection:prevents that user could manually type:http://localhost:5173/admin*/}

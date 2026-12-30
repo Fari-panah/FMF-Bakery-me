@@ -160,6 +160,49 @@ useEffect(() => {
       
     }
   }
+  const handleStripePaymentSuccess = async (paymentIntent) => {
+  try {
+    setLoading(true)
+    setErrorMessage(null)
+
+    const orderData = {
+      orderItems: cartItems.map(item => ({
+        productId: item.id,
+        quantity: item.quantity
+      })),
+
+      deliveryMethod,
+
+      shippingAddress:
+        deliveryMethod === "delivery"
+          ? shippingAddress
+          : undefined,
+
+      paymentMethod: "card",
+      totalPrice,
+
+      stripePaymentIntentId: paymentIntent.id
+    }
+
+    const createdOrder = await orderService.create(
+      orderData,
+      currentUser.token
+    )
+
+    dispatch(addOrder(createdOrder))
+    dispatch(clearCart())
+
+    navigate("/order-confirmation")
+
+  } catch (error) {
+    console.error("Stripe order creation failed:", error)
+    setErrorMessage(
+      "Payment succeeded, but order creation failed. Please contact support."
+    )
+  } finally {
+    setLoading(false)
+  }
+}
 
   return (
     <div className="checkout-container">
@@ -308,7 +351,8 @@ useEffect(() => {
           {paymentMethod === "card" && (
           <div>
             {paymentMethod === "card" && clientSecret && (
-              <StripeCardSection clientSecret={clientSecret} />
+              <StripeCardSection clientSecret={clientSecret} 
+              onPaymentSuccess={handleStripePaymentSuccess}/>
             )}
           </div>
       )}
@@ -320,13 +364,15 @@ useEffect(() => {
             onSuccess={handlePaymentSuccess} 
             onError= {(err)=> alert("Payment failed. Try again.")}/>
               {/* Normal order submission */}
-          <button
-            type="submit"
-            className="checkout-btn"
-            disabled={loading}
-          >
-          {loading ? "Processing..." : "Place Order"}
+          {paymentMethod === "cash" && (
+            <button
+              type="submit"
+              className="checkout-btn"
+              disabled={loading}
+            >
+              {loading ? "Processing..." : "Place Order"}
             </button>
+          )}
 
         </form>
       </div>

@@ -50,7 +50,7 @@ const Menu = () => {
   }
 
   return (
-    <div className="menu-container">
+    <div id="menu"  className="menu-container">
       <h2 className="menu-name">Our Menu</h2>
       <Categories categories={allCategories} filterItems={filterItems} />
       <div className="menu-grid">

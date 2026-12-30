@@ -1,5 +1,6 @@
 import logo from '../../assets/Images/bakerylogo.png'
-import { useSelector } from "react-redux";
+import { useSelector } from "react-redux"
+import { HashLink } from "react-router-hash-link";
 import { selectTotalQuantity } from "../../redux/slices/cartSlice"
 import { selectCurrentUser } from "../../redux/slices/authSlice"
 import { useState } from "react";
@@ -32,9 +33,9 @@ const Navbar = () => {
             <nav>
                 <ul className={`nav-links ${navDrawer ? "active" : ""}`}>
                     <li><Link to="/" >Home</Link></li>
-                    <li><Link to="/" >Menu</Link></li>
-                    <li><Link to="/" >Contact Us</Link></li>
-                    <li><Link to="/" >Find Store</Link></li>
+                    <li><HashLink smooth to="/#menu">Products</HashLink></li>
+                    <li><Link to="/" >Contact</Link></li>
+                    <li><Link to="/find-store" >Find Store</Link></li>
                 </ul>
             </nav>
               {/* Icons Section */}
